@@ -300,16 +300,27 @@ def _ensure_corpus(corpus_dir: Path) -> Path:
 
     import tempfile
     import urllib.parse
-    import urllib.request
 
     import pyarrow.parquet as pq
+    from lab_connectors.http import HttpClient
+
+    # HttpClient, non urllib: identità nei usage log GCS, retry e fallback SSL.
+    http = HttpClient(timeout=60, user_agent="DataCivicLab-costituzione/0.1")
 
     base = Path(tempfile.mkdtemp()) / "revisioni-md"
     base.mkdir(parents=True)
     parquet = base.parent / "normativa_2026_clean.parquet"
 
     logger.info("Scarico la clean normativa (%s)…", NORMATIVA_URL)
-    urllib.request.urlretrieve(NORMATIVA_URL, parquet)
+    result = http.get(NORMATIVA_URL)
+    if not result.is_ok or result.response is None or not result.response.ok:
+        status = (
+            result.response.status_code
+            if result.response is not None
+            else (result.err or "nessuna risposta")
+        )
+        raise OSError(f"HTTP {status} per {NORMATIVA_URL}")
+    parquet.write_bytes(result.response.content)
     nomi = sorted(
         {
             row["filename"]
@@ -320,8 +331,15 @@ def _ensure_corpus(corpus_dir: Path) -> Path:
     logger.info("Scarico %d MD di %s…", len(nomi), COLLEZIONE)
     for nome in nomi:
         url = f"{TESTI_RAW_BASE}/{urllib.parse.quote(COLLEZIONE)}/{urllib.parse.quote(nome)}"
-        with urllib.request.urlopen(url, timeout=60) as resp:
-            (base / nome).write_bytes(resp.read())
+        result = http.get(url)
+        if not result.is_ok or result.response is None or not result.response.ok:
+            status = (
+                result.response.status_code
+                if result.response is not None
+                else (result.err or "nessuna risposta")
+            )
+            raise OSError(f"HTTP {status} per {url}")
+        (base / nome).write_bytes(result.response.content)
     return base
 
 
