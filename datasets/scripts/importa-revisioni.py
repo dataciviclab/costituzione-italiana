@@ -288,6 +288,24 @@ def importa_revisioni(corpus_dir: Path) -> list[dict]:
     return revisioni
 
 
+_DOWNLOAD_CHUNK = 1 << 20
+
+
+def _download(http, url: str, dest: Path) -> None:
+    """Scarica su file a chunk: la clean normativa pesa ~177 MB."""
+    result = http.get(url, stream=True)
+    resp = result.response
+    if not result.is_ok or resp is None or not resp.ok:
+        status = (
+            resp.status_code if resp is not None else (result.err or "nessuna risposta")
+        )
+        raise OSError(f"HTTP {status} per {url}")
+    with dest.open("wb") as fh:
+        for chunk in resp.iter_content(chunk_size=_DOWNLOAD_CHUNK):
+            if chunk:
+                fh.write(chunk)
+
+
 def _ensure_corpus(corpus_dir: Path) -> Path:
     """Directory locale se c'è (dev), altrimenti scarica solo questa collezione.
 
@@ -300,16 +318,19 @@ def _ensure_corpus(corpus_dir: Path) -> Path:
 
     import tempfile
     import urllib.parse
-    import urllib.request
 
     import pyarrow.parquet as pq
+    from lab_connectors.http import HttpClient
+
+    # HttpClient, non urllib: identità nei usage log GCS, retry e fallback SSL.
+    http = HttpClient(timeout=60, user_agent="DataCivicLab-costituzione/0.1")
 
     base = Path(tempfile.mkdtemp()) / "revisioni-md"
     base.mkdir(parents=True)
     parquet = base.parent / "normativa_2026_clean.parquet"
 
     logger.info("Scarico la clean normativa (%s)…", NORMATIVA_URL)
-    urllib.request.urlretrieve(NORMATIVA_URL, parquet)
+    _download(http, NORMATIVA_URL, parquet)
     nomi = sorted(
         {
             row["filename"]
@@ -320,8 +341,7 @@ def _ensure_corpus(corpus_dir: Path) -> Path:
     logger.info("Scarico %d MD di %s…", len(nomi), COLLEZIONE)
     for nome in nomi:
         url = f"{TESTI_RAW_BASE}/{urllib.parse.quote(COLLEZIONE)}/{urllib.parse.quote(nome)}"
-        with urllib.request.urlopen(url, timeout=60) as resp:
-            (base / nome).write_bytes(resp.read())
+        _download(http, url, base / nome)
     return base
 
 
