@@ -288,6 +288,24 @@ def importa_revisioni(corpus_dir: Path) -> list[dict]:
     return revisioni
 
 
+_DOWNLOAD_CHUNK = 1 << 20
+
+
+def _download(http, url: str, dest: Path) -> None:
+    """Scarica su file a chunk: la clean normativa pesa ~177 MB."""
+    result = http.get(url, stream=True)
+    resp = result.response
+    if not result.is_ok or resp is None or not resp.ok:
+        status = (
+            resp.status_code if resp is not None else (result.err or "nessuna risposta")
+        )
+        raise OSError(f"HTTP {status} per {url}")
+    with dest.open("wb") as fh:
+        for chunk in resp.iter_content(chunk_size=_DOWNLOAD_CHUNK):
+            if chunk:
+                fh.write(chunk)
+
+
 def _ensure_corpus(corpus_dir: Path) -> Path:
     """Directory locale se c'è (dev), altrimenti scarica solo questa collezione.
 
@@ -312,15 +330,7 @@ def _ensure_corpus(corpus_dir: Path) -> Path:
     parquet = base.parent / "normativa_2026_clean.parquet"
 
     logger.info("Scarico la clean normativa (%s)…", NORMATIVA_URL)
-    result = http.get(NORMATIVA_URL)
-    if not result.is_ok or result.response is None or not result.response.ok:
-        status = (
-            result.response.status_code
-            if result.response is not None
-            else (result.err or "nessuna risposta")
-        )
-        raise OSError(f"HTTP {status} per {NORMATIVA_URL}")
-    parquet.write_bytes(result.response.content)
+    _download(http, NORMATIVA_URL, parquet)
     nomi = sorted(
         {
             row["filename"]
@@ -331,15 +341,7 @@ def _ensure_corpus(corpus_dir: Path) -> Path:
     logger.info("Scarico %d MD di %s…", len(nomi), COLLEZIONE)
     for nome in nomi:
         url = f"{TESTI_RAW_BASE}/{urllib.parse.quote(COLLEZIONE)}/{urllib.parse.quote(nome)}"
-        result = http.get(url)
-        if not result.is_ok or result.response is None or not result.response.ok:
-            status = (
-                result.response.status_code
-                if result.response is not None
-                else (result.err or "nessuna risposta")
-            )
-            raise OSError(f"HTTP {status} per {url}")
-        (base / nome).write_bytes(result.response.content)
+        _download(http, url, base / nome)
     return base
 
 
