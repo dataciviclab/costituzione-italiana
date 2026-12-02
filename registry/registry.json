@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "costituzione-italiana",
   "source_repo": "dataciviclab/costituzione-italiana",
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-02",
   "gcs": {
     "clean": "year",
     "prefix": "costituzione-italiana/"
@@ -73,7 +73,7 @@
         "articoli_costituzione__mart_riepilogo_per_parte"
       ],
       "last_run": {
-        "at": "2026-11-25T10:36:29.812830+00:00",
+        "at": "2026-12-02T01:52:29.180559+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -96,7 +96,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 880
+        "2026": 884
       },
       "columns": [
         {
@@ -161,7 +161,7 @@
         "atti_promovimento_corte_costituzionale__mart_tipi_giudizio_per_annuale"
       ],
       "last_run": {
-        "at": "2026-11-25T10:36:30.555667+00:00",
+        "at": "2026-12-02T01:52:30.324507+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -183,7 +183,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 10060
+        "2026": 10072
       },
       "columns": [
         {
@@ -226,7 +226,7 @@
         "citazioni_costituzionali__mart_citazioni_per_articolo"
       ],
       "last_run": {
-        "at": "2026-11-25T10:36:34.187062+00:00",
+        "at": "2026-12-02T01:52:34.791296+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -302,7 +302,7 @@
         "giudici_corte_costituzionale__mart_giudici_per_origine"
       ],
       "last_run": {
-        "at": "2026-11-25T10:36:36.474909+00:00",
+        "at": "2026-12-02T01:52:37.194081+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -326,7 +326,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 2763
+        "2026": 2765
       },
       "columns": [
         {
@@ -473,7 +473,7 @@
         "iter_costituzionale__mart_revisioni_con_iter"
       ],
       "last_run": {
-        "at": "2026-11-25T10:37:31.599172+00:00",
+        "at": "2026-12-02T01:53:50.898824+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -496,7 +496,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 46685
+        "2026": 46688
       },
       "columns": [
         {
@@ -578,7 +578,7 @@
         "massime_corte_costituzionale__mart_massime_norme"
       ],
       "last_run": {
-        "at": "2026-11-25T10:36:37.754991+00:00",
+        "at": "2026-12-02T01:52:38.780120+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -601,7 +601,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 22442
+        "2026": 22443
       },
       "columns": [
         {
@@ -675,7 +675,7 @@
         "pronunce_corte_costituzionale__mart_collegio_composizione"
       ],
       "last_run": {
-        "at": "2026-11-25T10:36:50.415226+00:00",
+        "at": "2026-12-02T01:52:57.944866+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -740,7 +740,7 @@
         "revisioni_costituzionali__mart_revisioni_per_articolo"
       ],
       "last_run": {
-        "at": "2026-11-25T10:37:20.886364+00:00",
+        "at": "2026-12-02T01:53:39.343115+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -764,7 +764,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 46746
+        "2026": 46748
       },
       "columns": [
         {
@@ -883,7 +883,7 @@
         "sentenze_complete__mart_sentenze_per_articolo"
       ],
       "last_run": {
-        "at": "2026-11-25T10:37:51.842513+00:00",
+        "at": "2026-12-02T01:54:13.564227+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
