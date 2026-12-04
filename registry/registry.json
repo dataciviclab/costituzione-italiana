@@ -12,7 +12,7 @@
       "slug": "articoli_costituzione",
       "name": "Articoli Costituzione",
       "description": "Testo vigente della Costituzione: 139 articoli e 18 disposizioni transitorie, con heading, parte, titolo, sezione, commi e testo.\n",
-      "source_id": "costituzione_italiana",
+      "source_id": "wikisource",
       "tags": [
         "normativa",
         "costituzione",
@@ -170,7 +170,7 @@
       "slug": "citazioni_costituzionali",
       "name": "Citazioni Costituzionali",
       "description": "Citazioni della Costituzione nelle collezioni normative di italia-corpus: una riga per atto e articolo, con il numero di occorrenze (`peso`).\n",
-      "source_id": "italia_corpus",
+      "source_id": "normattiva",
       "tags": [
         "normativa",
         "costituzione",
@@ -684,7 +684,7 @@
       "slug": "revisioni_costituzionali",
       "name": "Revisioni Costituzionali",
       "description": "Leggi costituzionali dal 1947 (collezione italia-corpus): revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati. Include 3 leggi pre-costituzionali del 1947 che la fonte classifica come leggi costituzionali.\n",
-      "source_id": "italia_corpus",
+      "source_id": "normattiva",
       "tags": [
         "normativa",
         "costituzione",
