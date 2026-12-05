@@ -23,16 +23,13 @@ dataset:
     end_year: 2026
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "pronunce"
-      type: "local_file"
-      args:
-        path: "../../out/data/clean/pronunce_corte_costituzionale/2026/pronunce_corte_costituzionale_2026_clean.parquet"
-        filename: "pronunce.parquet"
-      primary: true
+  enabled: false
 
 support:
+  - name: "pronunce_corte_costituzionale"
+    type: dataset
+    config: "../../datasets/pronunce/dataset.yml"
+    years: [2026]
   - type: dataset
     name: massime
     config: ../../datasets/massime/dataset.yml
@@ -44,9 +41,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - anno_pronuncia
     - numero_pronuncia

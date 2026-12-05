@@ -42,7 +42,7 @@ pronunce AS (
         p.*,
         regexp_replace(lower(trim(p.presidente)), '[^a-z]', '', 'g') AS presidente_norm,
         regexp_replace(lower(trim(p.relatore_pronuncia)), '[^a-z]', '', 'g') AS relatore_norm
-    FROM raw_input p
+    FROM read_parquet('{support.pronunce_corte_costituzionale.clean}') p
 ),
 presidente_cand AS (
     SELECT
