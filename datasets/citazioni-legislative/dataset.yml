@@ -3,7 +3,7 @@ schema_version: 1
 
 dataset:
   name: "citazioni_costituzionali"
-  source_id: "italia_corpus"
+  source_id: "normattiva"
   tags: [normativa, costituzione, legislazione, citazioni]
   category: normativa
   description: >

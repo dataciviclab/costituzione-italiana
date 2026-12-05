@@ -3,7 +3,7 @@ schema_version: 1
 
 dataset:
   name: "revisioni_costituzionali"
-  source_id: "italia_corpus"
+  source_id: "normattiva"
   tags: [normativa, costituzione, revisioni, leggi-costituzionali]
   category: normativa
   description: >
