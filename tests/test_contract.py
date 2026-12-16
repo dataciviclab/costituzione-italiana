@@ -94,10 +94,16 @@ def test_each_dataset_declares_minimum_contract(dataset_configs: list[Path]) -> 
         )
         assert dataset["dataset"]["years"], f"{rel}: years non deve essere vuota"
         assert dataset["dataset"].get("source_id"), f"{rel}: manca dataset.source_id"
-        assert "raw" in dataset and dataset["raw"].get("sources"), f"{rel}: manca raw.sources"
-        assert dataset["raw"]["sources"][0].get("primary") is True, (
-            f"{rel}: la prima source deve essere primary"
-        )
+        raw_cfg = dataset.get("raw") or {}
+        if raw_cfg.get("enabled") is False:
+            assert not raw_cfg.get("sources"), (
+                f"{rel}: raw.enabled false non deve dichiarare raw.sources"
+            )
+        else:
+            assert raw_cfg.get("sources"), f"{rel}: manca raw.sources"
+            assert raw_cfg["sources"][0].get("primary") is True, (
+                f"{rel}: la prima source deve essere primary"
+            )
         assert dataset["clean"]["sql"], f"{rel}: manca clean.sql"
         assert dataset["clean"].get("required_columns"), f"{rel}: manca clean.required_columns"
         assert dataset["clean"]["validate"].get("min_rows"), f"{rel}: manca clean.validate.min_rows"
@@ -159,7 +165,7 @@ def test_no_absolute_host_paths_in_script_commands(dataset_configs: list[Path]) 
     for cfg in dataset_configs:
         dataset = yaml.safe_load(cfg.read_text(encoding="utf-8"))
         rel = str(cfg.relative_to(REPO_ROOT))
-        for source in dataset["raw"]["sources"]:
+        for source in (dataset.get("raw") or {}).get("sources") or []:
             args = source.get("args") or {}
             command = args.get("command")
             if not command:

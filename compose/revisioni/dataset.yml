@@ -16,25 +16,25 @@ dataset:
     start_year: 1948
     end_year: 2023
 
+# Compose su mart IC: l'estrazione degli articoli modificati vive in
+# italia-corpus (`lab_tools.revisioni_costituzionali` → mart
+# `mart_revisioni_costituzionali`); qui si legge solo il contratto mart.
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "revisioni_corpus"
-      type: "script"
-      args:
-        # Nessun path locale nel config: lo script usa DEFAULT_CORPUS se
-        # presente (dev), altrimenti scarica la lista dalla clean `normativa`
-        # (GCS) e i soli MD della collezione via GitHub raw (~2,3 MB). Niente
-        # clone del repo.
-        command: "python3 ../scripts/importa-revisioni.py --output-dir ."
-        output: "revisioni.parquet"
-        filename: "revisioni.parquet"
-      primary: true
+  enabled: false
+
+support:
+  - type: external
+    name: revisioni
+    repo: italia-corpus
+    slug: revisioni_costituzionali
+    layer: mart
+    table: mart_revisioni_costituzionali
+    years: [2026]
 
 clean:
   sql: "sql/clean.sql"
   read:
-    source: auto
+    source: config_only
     mode: latest
   required_columns:
     - urn
@@ -59,7 +59,9 @@ mart:
   validate:
     table_rules:
       mart_revisioni_per_articolo:
+        required_columns: [articolo, n_modifiche]
         primary_key: [articolo]
+        not_null: [articolo]
         min_rows: 10
 
 validation:

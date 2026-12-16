@@ -10,7 +10,7 @@ La Costituzione ha 139 articoli. Alcuni sono famosi (Art. 21, libertà di
 stampa), altri dimenticati (Art. 46, collaborazione dei lavoratori). Alcuni
 vengono invocati continuamente davanti alla Corte, altri mai.
 
-Questo repo mette insieme **7 dataset + 2 compose** per rispondere a domande
+Questo repo mette insieme **5 dataset + 4 compose** per rispondere a domande
 come:
 
 - *Quali relatori hanno più sentenze con esito "illegittimo"?*
@@ -76,8 +76,8 @@ Contribuzione e regole repo: [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Architettura
 
 ```
-datasets/                 ← 7 dataset (toolkit: raw → clean → mart)
-compose/                  ← sentenze-complete, iter-costituzionale
+datasets/                 ← 5 dataset (toolkit: raw → clean → mart)
+compose/                  ← citazioni-legislative, revisioni (mart IC), sentenze-complete, iter-costituzionale
 dashboard/                ← Streamlit (GCS via lab-connectors)
 registry/                 ← artifact registry (generato dalla pipeline)
 tests/                    ← contract, policy, adapter

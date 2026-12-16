@@ -1,7 +1,8 @@
 # Contributing — Costituzione italiana
 
-Repo dataset multi-dataset: 7 dataset toolkit + 2 compose cross-dataset
-(`sentenze-complete`, `iter-costituzionale`), dashboard Streamlit, registry.
+Repo dataset multi-dataset: 5 dataset toolkit + 4 compose cross-dataset
+(`citazioni-legislative`, `revisioni`, `sentenze-complete`, `iter-costituzionale`),
+dashboard Streamlit, registry.
 
 ## Setup
 
@@ -41,7 +42,7 @@ make clean            # pulisci output
 
 ## Aggiungere un compose
 
-1. Crea `compose/<slug>/dataset.yml` — raw da clean di altri dataset (`local_file` o `type: dataset`)
+1. Crea `compose/<slug>/dataset.yml` — raw da clean di altri dataset (`local_file`, `type: dataset`) o `raw.enabled: false` + support external `layer: mart` (contratto cross-repo)
 2. Support esterni (es. open-politica) con `type: external` e URI `{year}` — mai path hardcoded
 3. `clean.sql` solo da `raw_input` e `{support.*.outputs}` (placeholder toolkit)
 4. Mart sintetici + `required_tables` + `table_rules`
