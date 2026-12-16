@@ -3,15 +3,17 @@
 ## Fonte
 
 - Citazioni della Costituzione nelle collezioni normative di `italia-corpus`:
-  `http_file` dal clean `riferimenti` pubblicato su GCS
-  (`italia-corpus/riferimenti/2026/riferimenti_2026_clean.parquet`).
+  compose sul mart IC `mart_citazioni_costituzionali` (support external
+  `repo: italia-corpus`, `slug: riferimenti`, `layer: mart`), che espone
+  `fonte_collezione` e `contesto` oltre a filename, anno, tipo, articolo e
+  `peso`. Nessun clean completo scaricato.
 - Una riga per atto × articolo della Costituzione, con numero di occorrenze
-  (`peso`). Copre le 19 collezioni del corpus (4.771 atti), non tutte le leggi
+  (`peso`). Copre le 19 collezioni del corpus (4.811 atti), non tutte le leggi
   ordinarie.
 
 ## Struttura
 
-- Clean: 9.993 righe, 7 colonne (`fonte_filename`, `fonte_collezione`,
+- Clean: 10.076 righe, 7 colonne (`fonte_filename`, `fonte_collezione`,
   `fonte_anno`, `fonte_tipo`, `articolo`, `contesto`, `peso`; partizione 2026).
 - Mart: `mart_citazioni_per_articolo` (108 righe).
 

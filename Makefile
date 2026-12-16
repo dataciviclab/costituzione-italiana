@@ -6,6 +6,10 @@ export TOOLKIT_ALLOW_SCRIPT_SOURCE ?= 1
 # Scoperta automatica dei config (nessuna lista hardcoded)
 DATASETS := $(shell find datasets -name dataset.yml 2>/dev/null | sort)
 COMPOSE  := $(shell find compose -name dataset.yml 2>/dev/null | sort)
+# `compose/revisioni` rifornisce il clean letto da `compose/iter-costituzionale`:
+# va eseguito prima (l'ordine alfabetico lo metterebbe dopo).
+COMPOSE_REVISIONI := $(filter compose/revisioni/dataset.yml,$(COMPOSE))
+COMPOSE_ORDER := $(COMPOSE_REVISIONI) $(filter-out $(COMPOSE_REVISIONI),$(COMPOSE))
 
 # --- Dataset singoli ----------------------------------------------------------
 
@@ -30,7 +34,7 @@ run-%:
 
 .PHONY: compose
 compose:
-	@for f in $(COMPOSE); do \
+	@for f in $(COMPOSE_ORDER); do \
 		echo "=== $$f (compose) ==="; \
 		$(TOOLKIT) run --config "$$f" || exit 1; \
 	done
