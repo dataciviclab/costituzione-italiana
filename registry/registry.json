@@ -73,7 +73,7 @@
         "articoli_costituzione__mart_riepilogo_per_parte"
       ],
       "last_run": {
-        "at": "2026-12-16T22:23:39.009716+00:00",
+        "at": "2026-12-16T23:01:11.263337+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -161,7 +161,7 @@
         "atti_promovimento_corte_costituzionale__mart_tipi_giudizio_per_annuale"
       ],
       "last_run": {
-        "at": "2026-12-16T22:23:39.880520+00:00",
+        "at": "2026-12-16T23:01:12.151613+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -226,7 +226,7 @@
         "citazioni_costituzionali__mart_citazioni_per_articolo"
       ],
       "last_run": {
-        "at": "2026-12-16T22:24:43.211904+00:00",
+        "at": "2026-12-16T23:02:16.463317+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -302,7 +302,7 @@
         "giudici_corte_costituzionale__mart_giudici_per_origine"
       ],
       "last_run": {
-        "at": "2026-12-16T22:23:43.717862+00:00",
+        "at": "2026-12-16T23:01:15.991031+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -357,7 +357,7 @@
         },
         {
           "name": "legislatura",
-          "type": "BIGINT",
+          "type": "INTEGER",
           "role": "metric"
         },
         {
@@ -474,7 +474,7 @@
         "iter_costituzionale__mart_iter_ddl"
       ],
       "last_run": {
-        "at": "2026-12-16T22:24:46.040677+00:00",
+        "at": "2026-12-16T23:02:19.236408+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -580,7 +580,7 @@
         "massime_corte_costituzionale__mart_massime_preview"
       ],
       "last_run": {
-        "at": "2026-12-16T22:23:45.138835+00:00",
+        "at": "2026-12-16T23:01:17.483256+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -679,7 +679,7 @@
         "pronunce_corte_costituzionale__mart_pronunce_testi"
       ],
       "last_run": {
-        "at": "2026-12-16T22:24:01.880207+00:00",
+        "at": "2026-12-16T23:01:35.709525+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -744,7 +744,7 @@
         "revisioni_costituzionali__mart_revisioni_per_articolo"
       ],
       "last_run": {
-        "at": "2026-12-16T22:24:41.237159+00:00",
+        "at": "2026-12-16T23:02:14.118335+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -887,7 +887,7 @@
         "sentenze_complete__mart_sentenze_per_articolo"
       ],
       "last_run": {
-        "at": "2026-12-16T22:25:09.524203+00:00",
+        "at": "2026-12-16T23:02:33.585686+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1142,105 +1142,6 @@
       ]
     }
   ],
-  "checks": [
-    {
-      "id": "articoli_costituzione",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_riepilogo_per_parte",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "atti_promovimento_corte_costituzionale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_parametri_per_annuale, mart_tipi_giudizio_per_annuale",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "giudici_corte_costituzionale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_giudici_per_origine",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "iter_costituzionale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_ddl_per_stato, mart_funnel_conversione, mart_revisioni_con_iter",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "massime_corte_costituzionale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_sentenze_per_annuale, mart_parametri_per_annuale, mart_esiti_per_giudizio, mart_massime_parametri, mart_massime_norme",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "pronunce_corte_costituzionale",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_relatore_per_annuale, mart_collegio_composizione",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "sentenze_complete",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_relatore_esiti, mart_sentenze_per_articolo",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "articoli_costituzione",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    },
-    {
-      "id": "atti_promovimento_corte_costituzionale",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    },
-    {
-      "id": "giudici_corte_costituzionale",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    },
-    {
-      "id": "iter_costituzionale",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    },
-    {
-      "id": "massime_corte_costituzionale",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    },
-    {
-      "id": "pronunce_corte_costituzionale",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    },
-    {
-      "id": "sentenze_complete",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    }
-  ],
+  "checks": [],
   "codelists": []
 }
