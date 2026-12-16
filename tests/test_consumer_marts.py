@@ -99,8 +99,8 @@ def test_mart_massime_preview_tronca_e_estrae_primo_parametro_norma() -> None:
             (
                 '10', '2025', '2', 'S', 'illegittimo', 'Titolo', lungo,
                 '[{"codice":"25","descrizione":"Costituzione","articolo":"3","comma":"1"}]',
-                '[{"descrizione":"Legge","numero":"1","data":"2020-01-01",'
-                '"articolo":"5","comma":"2"}]',
+                ('[{"descrizione":"Legge","numero":"1","data":"2020-01-01",'
+                 '"articolo":"5","comma":"2"}]'),
             ),
             ('11', '2024', '1', 'O', 'altro', 'Titolo 2', 'breve', '[]', '[]'),
         ],
