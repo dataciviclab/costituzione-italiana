@@ -11,6 +11,7 @@ SELECT
     SUM(CASE WHEN relatore_pronuncia != '' THEN 1 ELSE 0 END) AS n_con_relatore
 FROM clean_input
 WHERE anno_pronuncia > 0
+  AND relatore_pronuncia IS NOT NULL
 GROUP BY anno_pronuncia, relatore_pronuncia
 HAVING n_pronunce >= 5
 ORDER BY anno_pronuncia, n_pronunce DESC
