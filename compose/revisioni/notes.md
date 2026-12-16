@@ -17,8 +17,8 @@
 
 - Clean: 50 righe, 7 colonne (`urn`, `codice_redazionale`, `data`, `titolo`,
   `articoli_modificati`, `n_articoli`, `tipo`; partizione 2026; copertura
-  1948-2023, con 3 leggi pre-costituzionali del 1947 classificate dalla fonte
-  come leggi costituzionali).
+  1947-02-21 … 2026-05-18, con 3 leggi pre-costituzionali del 1947 e 2 leggi
+  del 2026 classificate dalla fonte come leggi costituzionali).
 - Mart: `mart_revisioni_per_articolo` (40 righe).
 
 ## Grano e chiave
@@ -36,9 +36,12 @@
 
 ## Cautele
 
-- `time_coverage` dichiara 1948-2023 ma lo snapshot contiene anche 3 leggi del
-  1947 (pre-costituzionali classificate come leggi costituzionali).
+- Lo snapshot copre 1947-2026 e include 3 leggi del 1947 (pre-costituzionali
+  classificate come leggi costituzionali) e 2 leggi del 2026 (statuti
+  speciali, `26G00030` e `26G00115`): filtrare `tipo`/`data` per le revisioni
+  del dopoguerra.
 - `mart_revisioni_per_articolo` conta le revisioni per articolo modificato, non
   le proposte DDL: per l'iter parlamentare usare `iter_costituzionale`.
-- Il contratto dati dipende dal publish del mart IC: fino al nuovo registry di
-  `italia-corpus`, il support external di questo compose non è risolvibile.
+- Il support external dipende dal mart pubblicato e dal registry di
+  `italia-corpus` (`revisioni_costituzionali`): aggiornare il registry prima di
+  un run del compose su un ambiente che non lo ha ancora.

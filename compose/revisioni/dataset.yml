@@ -13,8 +13,8 @@ dataset:
     fonte classifica come leggi costituzionali.
   years: [2026]
   time_coverage:
-    start_year: 1948
-    end_year: 2023
+    start_year: 1947
+    end_year: 2026
 
 # Compose su mart IC: l'estrazione degli articoli modificati vive in
 # italia-corpus (`lab_tools.revisioni_costituzionali` → mart
