@@ -48,12 +48,24 @@ def test_dataset_yml_per_slug():
     """Ogni dataset deve avere il proprio dataset.yml."""
     datasets_dir = REPO_ROOT / "datasets"
     expected = [
-        "articoli", "revisioni", "atti-promovimento", "massime",
-        "citazioni-legislative", "pronunce", "giudici",
+        "articoli", "atti-promovimento", "massime", "pronunce", "giudici",
     ]
     for slug in expected:
         cfg = datasets_dir / slug / "dataset.yml"
         assert cfg.exists(), f"{cfg} mancante"
+
+
+def test_compose_yml_per_slug():
+    """I compose (inclusi i consumer dei mart IC) hanno dataset.yml + SQL."""
+    compose_dir = REPO_ROOT / "compose"
+    expected = [
+        "citazioni-legislative", "revisioni", "sentenze-complete",
+        "iter-costituzionale",
+    ]
+    for slug in expected:
+        cfg = compose_dir / slug / "dataset.yml"
+        assert cfg.exists(), f"{cfg} mancante"
+        assert (compose_dir / slug / "sql" / "clean.sql").exists()
 
 
 def test_compose_sentenze_complete():

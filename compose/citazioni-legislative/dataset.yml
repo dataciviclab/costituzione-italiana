@@ -11,23 +11,25 @@ dataset:
     una riga per atto e articolo, con il numero di occorrenze (`peso`).
   years: [2026]
 
-# Clean pubblicata di italia-corpus `riferimenti`: le citazioni costituzionali
-# sono archi con `origine='costituzione'` e `bersaglio_id='costituzione:art:N'`
-# (fold 2026-11). Niente più derived da GitHub raw: un solo canale (GCS).
+# Compose su mart IC: legge `mart_citazioni_costituzionali` di italia-corpus
+# (proiezione pubblicata del clean `riferimenti`, con `contesto` e
+# `fonte_collezione`) invece del clean completo da GCS.
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "citazioni_riferimenti"
-      type: "http_file"
-      args:
-        url: "https://storage.googleapis.com/dataciviclab-clean/italia-corpus/riferimenti/2026/riferimenti_2026_clean.parquet"
-        filename: "riferimenti_2026_clean.parquet"
-      primary: true
+  enabled: false
+
+support:
+  - type: external
+    name: citazioni
+    repo: italia-corpus
+    slug: riferimenti
+    layer: mart
+    table: mart_citazioni_costituzionali
+    years: [2026]
 
 clean:
   sql: "sql/clean.sql"
   read:
-    source: auto
+    source: config_only
     mode: latest
   required_columns:
     - fonte_filename
@@ -53,7 +55,9 @@ mart:
   validate:
     table_rules:
       mart_citazioni_per_articolo:
+        required_columns: [articolo, n_citazioni, n_fonti_diverse, prima_citazione, ultima_citazione, n_tipi_fonte]
         primary_key: [articolo]
+        not_null: [articolo]
         min_rows: 50
 
 validation:
