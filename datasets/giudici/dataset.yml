@@ -53,6 +53,9 @@ mart:
   validate:
     table_rules:
       mart_giudici_per_origine:
+        required_columns: [eletto_da, n_giudici, prima_nomina, ultima_nomina, n_con_cessazione]
+        primary_key: [eletto_da]
+        not_null: [eletto_da]
         min_rows: 3
 
 validation:

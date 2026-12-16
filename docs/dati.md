@@ -30,8 +30,8 @@ massime_corte_costituzionale.clean
 
 Le tabelle piatte sono nei mart, una riga per elemento:
 
-- `mart_massime_parametri` — 112.187 righe (massima × parametro)
-- `mart_massime_norme` — 86.962 righe (massima × norma)
+- `mart_massime_parametri` — 112.123 righe (massima × parametro, dopo dedup esatti)
+- `mart_massime_norme` — 86.621 righe (massima × norma, dopo dedup esatti)
 
 Non fare il prodotto cartesiano delle due liste: era il bug storico
 (267.546 righe da 46.665 massime, 6.276 massime perse).
@@ -66,3 +66,14 @@ Per analisi sull'articolo evocato usare `mart_massime_parametri` o
 `mart_parametri_per_annuale`; per le norme impugnate `mart_massime_norme`.
 Il clean `massime` è la tabella canonica della massima (testo, esito,
 liste JSON), non una tabella piatta parametro/norma.
+
+Mart snelli per i consumer di grafo/testi (senza leggere il clean pesante):
+
+- `mart_pronunce` — una riga per pronuncia (`anno_pronuncia, numero_pronuncia`),
+  metadati (ECLI, tipo, date, relatore, presidente, redattore, collegio) senza
+  `epigrafe`/`testo`/`dispositivo`.
+- `mart_pronunce_testi` — una riga per pronuncia con `ecli`, `testo` e
+  `dispositivo` (payload testi, senza `epigrafe`).
+- `mart_massime_preview` — una riga per massima (`id_massima`) con
+  `testo_preview` ≤600 char, `esito`, `titolo` e il primo elemento di
+  `parametri`/`norme` già estratto (non un prodotto cartesiano tra le liste).

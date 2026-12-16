@@ -4,7 +4,8 @@
 -- (legal-graph `impugna`, analisi delle leggi più contestate).
 -- Righe attese: ~87k.
 
-SELECT
+-- DISTINCT: le liste JSON possono ripetere lo stesso elemento identico.
+SELECT DISTINCT
     m.id_massima,
     m.anno_pronuncia,
     m.numero_pronuncia,

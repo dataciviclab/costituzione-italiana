@@ -53,7 +53,9 @@ mart:
   validate:
     table_rules:
       mart_citazioni_per_articolo:
+        required_columns: [articolo, n_citazioni, n_fonti_diverse, prima_citazione, ultima_citazione, n_tipi_fonte]
         primary_key: [articolo]
+        not_null: [articolo]
         min_rows: 50
 
 validation:

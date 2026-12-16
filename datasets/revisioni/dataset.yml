@@ -59,7 +59,9 @@ mart:
   validate:
     table_rules:
       mart_revisioni_per_articolo:
+        required_columns: [articolo, n_modifiche]
         primary_key: [articolo]
+        not_null: [articolo]
         min_rows: 10
 
 validation:

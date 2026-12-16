@@ -37,6 +37,7 @@ clean:
     - tipologia_pronuncia
     - presidente
     - relatore_pronuncia
+    - redattore_pronuncia
     - data_decisione
     - data_deposito
     - epigrafe
@@ -56,16 +57,38 @@ mart:
       sql: "sql/mart/mart_relatore_per_annuale.sql"
     - name: "mart_collegio_composizione"
       sql: "sql/mart/mart_collegio_composizione.sql"
+    # contratti consumer: metadati leggeri e payload testo separato
+    - name: "mart_pronunce"
+      sql: "sql/mart/mart_pronunce.sql"
+    - name: "mart_pronunce_testi"
+      sql: "sql/mart/mart_pronunce_testi.sql"
   required_tables:
     - "mart_relatore_per_annuale"
     - "mart_collegio_composizione"
+    - "mart_pronunce"
+    - "mart_pronunce_testi"
   validate:
     table_rules:
       mart_relatore_per_annuale:
+        required_columns: [anno_pronuncia, relatore_pronuncia, n_pronunce, n_sentenze, n_ordinanze, n_con_relatore]
         primary_key: [anno_pronuncia, relatore_pronuncia]
+        not_null: [anno_pronuncia, relatore_pronuncia]
         min_rows: 500
       mart_collegio_composizione:
+        required_columns: [presidente, n_pronunce, primo_anno, ultimo_anno, n_anni_attivi]
+        primary_key: [presidente]
+        not_null: [presidente]
         min_rows: 10
+      mart_pronunce:
+        required_columns: [anno_pronuncia, numero_pronuncia, ecli, tipologia_pronuncia, data_decisione, data_deposito, presidente, relatore_pronuncia, redattore_pronuncia, collegio]
+        primary_key: [anno_pronuncia, numero_pronuncia]
+        not_null: [anno_pronuncia, numero_pronuncia]
+        min_rows: 10000
+      mart_pronunce_testi:
+        required_columns: [anno_pronuncia, numero_pronuncia, ecli, testo, dispositivo]
+        primary_key: [anno_pronuncia, numero_pronuncia]
+        not_null: [anno_pronuncia, numero_pronuncia]
+        min_rows: 10000
 
 validation:
   fail_on_error: true
