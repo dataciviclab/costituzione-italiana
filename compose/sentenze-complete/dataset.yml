@@ -23,16 +23,13 @@ dataset:
     end_year: 2026
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "pronunce"
-      type: "local_file"
-      args:
-        path: "../../out/data/clean/pronunce_corte_costituzionale/2026/pronunce_corte_costituzionale_2026_clean.parquet"
-        filename: "pronunce.parquet"
-      primary: true
+  enabled: false
 
 support:
+  - name: "pronunce_corte_costituzionale"
+    type: dataset
+    config: "../../datasets/pronunce/dataset.yml"
+    years: [2026]
   - type: dataset
     name: massime
     config: ../../datasets/massime/dataset.yml
@@ -44,9 +41,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: config_only
-    mode: latest
   required_columns:
     - anno_pronuncia
     - numero_pronuncia
@@ -54,16 +48,22 @@ clean:
     - tipologia_pronuncia
     - presidente
     - relatore_pronuncia
+    - redattore_pronuncia
     - data_decisione
     - data_deposito
     - collegio
+    - dispositivo
     - id_massima
     - esito
+    - tipologia_giudizio
     - parametri
     - norme
     - relatore_eletto_da
+    - relatore_nomina
     - relatore_giudice
     - presidente_giudice
+    - presidente_eletto_da
+    - presidente_nomina
   validate:
     min_rows: 10000
     not_null:
@@ -85,8 +85,14 @@ mart:
   validate:
     table_rules:
       mart_relatore_esiti:
+        required_columns: [relatore_pronuncia, n_pronunce, n_illegittime, pct_illegittime, n_articoli_diversi, primo_anno, ultimo_anno]
+        primary_key: [relatore_pronuncia]
+        not_null: [relatore_pronuncia]
         min_rows: 50
       mart_sentenze_per_articolo:
+        required_columns: [parametro_articolo, n_casi, n_accolte, pct_accoglimento, n_relatori, primo_anno, ultimo_anno]
+        primary_key: [parametro_articolo]
+        not_null: [parametro_articolo]
         min_rows: 20
 
 validation:

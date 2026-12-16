@@ -1,8 +1,9 @@
 # iter_costituzionale — proposte di revisione della Costituzione in Parlamento
 #
-# Compose: unisce le revisioni costituzionali (clean locale) con i DDL
-# costituzionali di Camera e Senato (open-politica, GCS) e con camera_leggi
-# (URN Normattiva quando disponibile).
+# Compose: unisce le revisioni costituzionali (clean locale) con i mart slim di
+# open-politica: `atti` (mart_atti: DDL Camera/Senato, natura, stato, legge) e
+# `leggi_costituzionali` (mart_leggi_costituzionali: leggi Camera → Normattiva).
+# Nessun clean multi-anno open-politica letto a valle.
 #
 # Domanda: quante proposte arrivano a legge? Chi le porta? Dove si fermano?
 #
@@ -18,7 +19,7 @@
 # ha_legge = 1 solo su join_tier=high (i sibling di un testo unificato
 # restano nel clean ma non contano come "diventati legge" nei mart di sintesi).
 #
-# Nota: senato_ddl ha righe multiple per stato/fase → dedup a una riga per atto.
+# Nota: mart_atti è già una riga per atto (dedup delle fasi).
 
 root: "../../out"
 schema_version: 1
@@ -49,30 +50,21 @@ raw:
       primary: true
 
 support:
-  # open-politica clean su GCS — multi-anno legislature 13–19.
-  # Forma dichiarativa repo+slug+layer (toolkit risolve via registry produttore
-  # → stesso template URI GCS di prima, senza hardcoded).
-  # NOTE: i path GCS sono popolati dalla CI di open-politica dopo merge.
-  # Il fix locale urn_normattiva (placeholder→NULL, legge.costituzionale)
-  # diventa visibile qui solo dopo merge + run CI open-politica.
+  # open-politica: contratti mart slim (niente 3 clean multi-anno)
   - type: external
-    name: senato_ddl
+    name: atti
     repo: open-politica
-    slug: senato_ddl
-    layer: clean
-    years: [13, 14, 15, 16, 17, 18, 19]
+    slug: atti
+    layer: mart
+    table: mart_atti
+    years: [2026]
   - type: external
-    name: camera_ddl
+    name: leggi_costituzionali
     repo: open-politica
-    slug: camera_ddl
-    layer: clean
-    years: [13, 14, 15, 16, 17, 18, 19]
-  - type: external
-    name: camera_leggi
-    repo: open-politica
-    slug: camera_leggi
-    layer: clean
-    years: [13, 14, 15, 16, 17, 18, 19]
+    slug: atti
+    layer: mart
+    table: mart_leggi_costituzionali
+    years: [2026]
 
 clean:
   sql: "sql/clean.sql"
@@ -82,14 +74,31 @@ clean:
   required_columns:
     - camera_o_senato
     - atto_num
+    - atto_uri
     - titolo
     - data_presentazione
     - legislatura
     - stato
+    - proponente
+    - numero_legge
+    - data_legge
+    - urn_normattiva
     - natura
+    - ddl_numero
+    - rev_urn
+    - rev_data
+    - rev_codice
+    - rev_titolo
+    - rev_articoli
+    - rev_n_articoli
+    - rev_tipo
+    - urn_camera
+    - gu_pubblicazione
     - join_method
     - join_quality
     - join_tier
+    - ha_legge
+    - stato_avanzato
   validate:
     min_rows: 500
     not_null:
@@ -107,18 +116,35 @@ mart:
       sql: "sql/mart_funnel_conversione.sql"
     - name: "mart_revisioni_con_iter"
       sql: "sql/mart_revisioni_con_iter.sql"
+    - name: "mart_iter_ddl"
+      sql: "sql/mart_iter_ddl.sql"
   required_tables:
     - "mart_ddl_per_stato"
     - "mart_funnel_conversione"
     - "mart_revisioni_con_iter"
+    - "mart_iter_ddl"
   validate:
     table_rules:
       mart_ddl_per_stato:
+        required_columns: [camera_o_senato, legislatura, stato, n_proposte, n_con_legge_high, n_tier_medium, n_stato_avanzato, pct_con_legge_high]
+        primary_key: [camera_o_senato, legislatura, stato]
+        not_null: [camera_o_senato, legislatura]
         min_rows: 20
       mart_funnel_conversione:
+        required_columns: [camera_o_senato, legislatura, n_proposte, n_con_revisione, n_con_legge, n_leggi_distinte, pct_conversione, n_tier_high, n_tier_medium, n_urn_camera, n_data_numero, n_titolo, prima_proposta, ultima_proposta]
+        primary_key: [camera_o_senato, legislatura]
+        not_null: [camera_o_senato, legislatura]
         min_rows: 2
       mart_revisioni_con_iter:
+        required_columns: [rev_urn, rev_data, rev_codice, rev_titolo, rev_tipo, rev_n_articoli, rev_articoli, n_ddl_collegate, n_ddl_distinte, n_ddl_ha_legge, prima_ddl, ultima_ddl, join_methods, join_tiers, confermata_da_legge, urn_camera, gu_pubblicazione]
+        primary_key: [rev_urn]
+        not_null: [rev_urn]
         min_rows: 1
+      mart_iter_ddl:
+        required_columns: [camera_o_senato, atto_num, atto_uri, titolo, data_presentazione, legislatura, stato, proponente, numero_legge, data_legge, urn_normattiva, natura, ddl_numero, rev_urn, rev_data, rev_codice, rev_titolo, rev_articoli, rev_n_articoli, rev_tipo, urn_camera, gu_pubblicazione, join_method, join_quality, join_tier, ha_legge, stato_avanzato]
+        primary_key: [camera_o_senato, atto_num, rev_urn]
+        not_null: [camera_o_senato, atto_num, titolo]
+        min_rows: 500
 
 validation:
   fail_on_error: true

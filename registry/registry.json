@@ -470,7 +470,8 @@
       "mart_refs": [
         "iter_costituzionale__mart_ddl_per_stato",
         "iter_costituzionale__mart_funnel_conversione",
-        "iter_costituzionale__mart_revisioni_con_iter"
+        "iter_costituzionale__mart_revisioni_con_iter",
+        "iter_costituzionale__mart_iter_ddl"
       ],
       "last_run": {
         "at": "2026-12-16T22:24:46.040677+00:00",
@@ -575,7 +576,8 @@
         "massime_corte_costituzionale__mart_parametri_per_annuale",
         "massime_corte_costituzionale__mart_esiti_per_giudizio",
         "massime_corte_costituzionale__mart_massime_parametri",
-        "massime_corte_costituzionale__mart_massime_norme"
+        "massime_corte_costituzionale__mart_massime_norme",
+        "massime_corte_costituzionale__mart_massime_preview"
       ],
       "last_run": {
         "at": "2026-12-16T22:23:45.138835+00:00",
@@ -672,7 +674,9 @@
       ],
       "mart_refs": [
         "pronunce_corte_costituzionale__mart_relatore_per_annuale",
-        "pronunce_corte_costituzionale__mart_collegio_composizione"
+        "pronunce_corte_costituzionale__mart_collegio_composizione",
+        "pronunce_corte_costituzionale__mart_pronunce",
+        "pronunce_corte_costituzionale__mart_pronunce_testi"
       ],
       "last_run": {
         "at": "2026-12-16T22:24:01.880207+00:00",
@@ -937,28 +941,55 @@
       "dataset": "giudici_corte_costituzionale",
       "table": "mart_giudici_per_origine",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "eletto_da"
+      ]
     },
     {
       "slug": "iter_costituzionale__mart_ddl_per_stato",
       "dataset": "iter_costituzionale",
       "table": "mart_ddl_per_stato",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "camera_o_senato",
+        "legislatura",
+        "stato"
+      ]
     },
     {
       "slug": "iter_costituzionale__mart_funnel_conversione",
       "dataset": "iter_costituzionale",
       "table": "mart_funnel_conversione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "camera_o_senato",
+        "legislatura"
+      ]
+    },
+    {
+      "slug": "iter_costituzionale__mart_iter_ddl",
+      "dataset": "iter_costituzionale",
+      "table": "mart_iter_ddl",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "camera_o_senato",
+        "atto_num",
+        "rev_urn"
+      ]
     },
     {
       "slug": "iter_costituzionale__mart_revisioni_con_iter",
       "dataset": "iter_costituzionale",
       "table": "mart_revisioni_con_iter",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "rev_urn"
+      ]
     },
     {
       "slug": "massime_corte_costituzionale__mart_esiti_per_giudizio",
@@ -975,14 +1006,46 @@
       "dataset": "massime_corte_costituzionale",
       "table": "mart_massime_norme",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "id_massima",
+        "norma_codice",
+        "norma_descrizione",
+        "norma_numero",
+        "norma_data",
+        "norma_articolo",
+        "norma_specificazione_articolo",
+        "norma_comma",
+        "norma_specificazione_comma"
+      ]
     },
     {
       "slug": "massime_corte_costituzionale__mart_massime_parametri",
       "dataset": "massime_corte_costituzionale",
       "table": "mart_massime_parametri",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "id_massima",
+        "parametro_codice",
+        "parametro_descrizione",
+        "parametro_numero",
+        "parametro_data",
+        "parametro_articolo",
+        "parametro_specificazione_articolo",
+        "parametro_comma",
+        "parametro_specificazione_comma"
+      ]
+    },
+    {
+      "slug": "massime_corte_costituzionale__mart_massime_preview",
+      "dataset": "massime_corte_costituzionale",
+      "table": "mart_massime_preview",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "id_massima"
+      ]
     },
     {
       "slug": "massime_corte_costituzionale__mart_parametri_per_annuale",
@@ -1010,7 +1073,32 @@
       "dataset": "pronunce_corte_costituzionale",
       "table": "mart_collegio_composizione",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "presidente"
+      ]
+    },
+    {
+      "slug": "pronunce_corte_costituzionale__mart_pronunce",
+      "dataset": "pronunce_corte_costituzionale",
+      "table": "mart_pronunce",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno_pronuncia",
+        "numero_pronuncia"
+      ]
+    },
+    {
+      "slug": "pronunce_corte_costituzionale__mart_pronunce_testi",
+      "dataset": "pronunce_corte_costituzionale",
+      "table": "mart_pronunce_testi",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno_pronuncia",
+        "numero_pronuncia"
+      ]
     },
     {
       "slug": "pronunce_corte_costituzionale__mart_relatore_per_annuale",
@@ -1038,14 +1126,20 @@
       "dataset": "sentenze_complete",
       "table": "mart_relatore_esiti",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "relatore_pronuncia"
+      ]
     },
     {
       "slug": "sentenze_complete__mart_sentenze_per_articolo",
       "dataset": "sentenze_complete",
       "table": "mart_sentenze_per_articolo",
       "layout": "year",
-      "year": 2026
+      "year": 2026,
+      "primary_key": [
+        "parametro_articolo"
+      ]
     }
   ],
   "checks": [

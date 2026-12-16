@@ -1,9 +1,10 @@
 -- CLEAN: iter_costituzionale — DDL costituzionali × revisioni promulgate
 --
 -- raw_input = revisioni_costituzionali clean (questo repo)
--- support   = senato_ddl / camera_ddl / camera_leggi (open-politica, GCS)
+-- support   = atti (mart_atti) + leggi_costituzionali (mart_leggi_costituzionali) open-politica
 --
 -- Una riga per proposta DDL (camera/senato), con campi revisioni matchati.
+-- Nessuna lettura di clean open-politica: due mart slim (atti + leggi costituzionali).
 --
 -- join_tier:
 --   high   — chiave strutturata (URN camera o data+numero reale + overlap)
@@ -36,16 +37,35 @@ WITH revisioni AS (
     WHERE tipo IN ('modifica_costituzione', 'altra_legge_costituzionale', 'statuto_speciale')
 ),
 
-senato_raw AS (
+senato_src AS (
     SELECT
         'senato' AS camera_o_senato,
         CAST(atto_num AS VARCHAR) AS atto_num,
-        ddl_url AS atto_uri,
+        atto_uri,
+        titolo,
+        data AS data_presentazione,
+        legislatura,
+        stato,
+        proponente,
+        numero_legge,
+        data_legge,
+        urn_normattiva,
+        normalize_string(natura_raw) AS natura,
+        NULL::TIMESTAMP AS data_stato_ddl
+    FROM read_parquet('{support.atti.path}')
+    WHERE ramo = 'senato'
+),
+
+senato_raw AS (
+    SELECT
+        camera_o_senato,
+        atto_num,
+        atto_uri,
         titolo,
         data_presentazione,
         legislatura,
         stato,
-        descr_iniziativa AS proponente,
+        proponente,
         numero_legge,
         data_legge,
         urn_normattiva,
@@ -68,29 +88,50 @@ senato_raw AS (
             ),
             x -> length(trim(x)) >= 5
         ) AS titolo_tokens
-    FROM read_parquet({support.senato_ddl.outputs}, union_by_name = true)
+    FROM senato_src
     WHERE natura = 'costituzionale'
 ),
 
-camera_raw AS (
+camera_src AS (
     SELECT
         'camera' AS camera_o_senato,
         CAST(id_ddl AS VARCHAR) AS atto_num,
-        atto_camera AS atto_uri,
+        atto_uri,
         titolo,
-        data_presentazione,
+        data AS data_presentazione,
         legislatura,
         stato,
-        primo_firmatario AS proponente,
+        proponente,
         NULL::BIGINT AS numero_legge,
         NULL::DATE AS data_legge,
         NULL::VARCHAR AS urn_normattiva,
         'costituzionale' AS natura,
         NULL::TIMESTAMP AS data_stato_ddl,
-        -- DDL number in titolo: "(2473-B)" → 2473
         TRY_CAST(regexp_extract(COALESCE(titolo, ''), '\((\d+)(?:-\w+)?\)', 1) AS BIGINT) AS ddl_numero,
         NULL::VARCHAR AS urn_camera,
-        NULL::VARCHAR AS legge_key_data,
+        NULL::VARCHAR AS legge_key_data
+    FROM read_parquet('{support.atti.path}')
+    WHERE ramo = 'camera'
+),
+
+camera_raw AS (
+    SELECT
+        camera_o_senato,
+        atto_num,
+        atto_uri,
+        titolo,
+        data_presentazione,
+        legislatura,
+        stato,
+        proponente,
+        numero_legge,
+        data_legge,
+        urn_normattiva,
+        natura,
+        data_stato_ddl,
+        ddl_numero,
+        urn_camera,
+        legge_key_data,
         lower(regexp_replace(COALESCE(titolo, ''), '[^a-z0-9 ]', '', 'g')) AS titolo_norm,
         list_filter(
             string_split(
@@ -99,15 +140,13 @@ camera_raw AS (
             ),
             x -> length(trim(x)) >= 5
         ) AS titolo_tokens
-    FROM read_parquet({support.camera_ddl.outputs}, union_by_name = true)
+    FROM camera_src
     WHERE upper(titolo) LIKE '%DI LEGGE COSTITUZIONALE%'
        OR upper(titolo) LIKE '%DISEGNO DI LEGGE COSTITUZIONALE%'
 ),
 
--- camera_leggi: chiave Normattiva quando presente (URN/GU)
--- Una riga per legge_camera: il clean OP partiziona per {year}
--- (una URI in un solo file year). Il QUALIFY resta solo difesa
--- se un consumatore unisse year non partizionati.
+-- leggi_costituzionali (mart open-politica camera_leggi): bridge DDL→Normattiva
+-- Una riga per legge_camera; il mart è già dedup su legge_camera.
 camera_leggi_raw AS (
     SELECT
         legge_camera,
@@ -120,12 +159,18 @@ camera_leggi_raw AS (
         urn_normattiva,
         gu_pubblicazione,
         ddl_numero,
-        regexp_extract(COALESCE(urn_normattiva, ''), '(\d{4}-\d{2}-\d{2});(\d+)', 1)
-            || ';' || regexp_extract(COALESCE(urn_normattiva, ''), '(\d{4}-\d{2}-\d{2});(\d+)', 2) AS legge_key_full,
-        regexp_extract(COALESCE(urn_normattiva, ''), '(\d{4})(?:-\d{2}-\d{2})?;(\d+)', 1)
-            || ';' || regexp_extract(COALESCE(urn_normattiva, ''), '(\d{4})(?:-\d{2}-\d{2})?;(\d+)', 2) AS legge_key_year,
+        COALESCE(
+            legge_key_full,
+            regexp_extract(COALESCE(urn_normattiva, ''), '(\d{4}-\d{2}-\d{2});(\d+)', 1)
+                || ';' || regexp_extract(COALESCE(urn_normattiva, ''), '(\d{4}-\d{2}-\d{2});(\d+)', 2)
+        ) AS legge_key_full,
+        COALESCE(
+            legge_key_year,
+            regexp_extract(COALESCE(urn_normattiva, ''), '(\d{4})(?:-\d{2}-\d{2})?;(\d+)', 1)
+                || ';' || regexp_extract(COALESCE(urn_normattiva, ''), '(\d{4})(?:-\d{2}-\d{2})?;(\d+)', 2)
+        ) AS legge_key_year,
         lower(regexp_replace(COALESCE(titolo, ''), '[^a-z0-9 ]', '', 'g')) AS titolo_norm
-    FROM read_parquet({support.camera_leggi.outputs}, union_by_name = true)
+    FROM read_parquet('{support.leggi_costituzionali.path}')
     WHERE UPPER(COALESCE(tipo, '')) = 'COSTITUZIONALE'
        OR urn_normattiva LIKE '%legge.costituzionale%'
     QUALIFY ROW_NUMBER() OVER (

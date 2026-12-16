@@ -5,7 +5,8 @@
 -- la lista JSON: qui si unnest senza perdere l'id della massima.
 -- Righe attese: ~112k (i parametri dichiarati dalle massime).
 
-SELECT
+-- DISTINCT: le liste JSON possono ripetere lo stesso elemento identico.
+SELECT DISTINCT
     m.id_massima,
     m.anno_pronuncia,
     m.numero_pronuncia,

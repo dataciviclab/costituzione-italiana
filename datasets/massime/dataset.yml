@@ -67,27 +67,48 @@ mart:
       sql: "sql/mart/mart_massime_parametri.sql"
     - name: "mart_massime_norme"
       sql: "sql/mart/mart_massime_norme.sql"
+    # contratto consumer: una riga per massima con anteprima e primo parametro/norma
+    - name: "mart_massime_preview"
+      sql: "sql/mart/mart_massime_preview.sql"
   required_tables:
     - "mart_sentenze_per_annuale"
     - "mart_parametri_per_annuale"
     - "mart_esiti_per_giudizio"
     - "mart_massime_parametri"
     - "mart_massime_norme"
+    - "mart_massime_preview"
   validate:
     table_rules:
       mart_sentenze_per_annuale:
+        required_columns: [anno_pronuncia, n_sentenze, n_massime, n_accolte, n_respinte, n_inammissibili, n_misti, n_altro, pct_accoglimento]
         primary_key: [anno_pronuncia]
+        not_null: [anno_pronuncia]
         min_rows: 50
       mart_parametri_per_annuale:
+        required_columns: [anno_pronuncia, parametro_articolo, n_volte, n_accolte, n_respinte, n_inammissibili, pct_accoglimento]
         primary_key: [anno_pronuncia, parametro_articolo]
+        not_null: [anno_pronuncia, parametro_articolo]
         min_rows: 500
       mart_esiti_per_giudizio:
+        required_columns: [tipologia_giudizio, n_massime, n_sentenze, n_accolte, n_respinte, n_inammissibili, pct_accoglimento, primo_anno, ultimo_anno]
         primary_key: [tipologia_giudizio]
+        not_null: [tipologia_giudizio]
         min_rows: 5
       mart_massime_parametri:
+        required_columns: [id_massima, anno_pronuncia, numero_pronuncia, tipologia_pronuncia, esito, parametro_codice, parametro_descrizione, parametro_numero, parametro_data, parametro_articolo, parametro_specificazione_articolo, parametro_comma, parametro_specificazione_comma]
+        primary_key: [id_massima, parametro_codice, parametro_descrizione, parametro_numero, parametro_data, parametro_articolo, parametro_specificazione_articolo, parametro_comma, parametro_specificazione_comma]
+        not_null: [id_massima, parametro_codice, parametro_descrizione, parametro_numero, parametro_data, parametro_specificazione_articolo, parametro_comma, parametro_specificazione_comma]
         min_rows: 80000
       mart_massime_norme:
+        required_columns: [id_massima, anno_pronuncia, numero_pronuncia, tipologia_pronuncia, esito, norma_codice, norma_descrizione, norma_numero, norma_data, norma_articolo, norma_specificazione_articolo, norma_comma, norma_specificazione_comma]
+        primary_key: [id_massima, norma_codice, norma_descrizione, norma_numero, norma_data, norma_articolo, norma_specificazione_articolo, norma_comma, norma_specificazione_comma]
+        not_null: [id_massima, norma_codice, norma_descrizione, norma_numero, norma_data, norma_articolo, norma_specificazione_articolo, norma_comma, norma_specificazione_comma]
         min_rows: 60000
+      mart_massime_preview:
+        required_columns: [id_massima, anno_pronuncia, numero_pronuncia, tipologia_pronuncia, esito, titolo, testo_preview, parametro_codice, parametro_descrizione, parametro_articolo, parametro_comma, norma_descrizione, norma_numero, norma_data, norma_articolo, norma_comma]
+        primary_key: [id_massima]
+        not_null: [id_massima, anno_pronuncia, numero_pronuncia]
+        min_rows: 40000
 
 validation:
   fail_on_error: true

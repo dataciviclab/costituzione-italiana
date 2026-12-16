@@ -73,10 +73,14 @@ mart:
   validate:
     table_rules:
       mart_parametri_per_annuale:
+        required_columns: [anno, parametro_articolo, n_atti, n_atti_unici, n_norme_totali]
         primary_key: [anno, parametro_articolo]
+        not_null: [anno, parametro_articolo]
         min_rows: 50
       mart_tipi_giudizio_per_annuale:
+        required_columns: [anno, tipo, n_atti, n_norme_totali, n_parametri_diversi]
         primary_key: [anno, tipo]
+        not_null: [anno, tipo]
         min_rows: 3
 
 validation:

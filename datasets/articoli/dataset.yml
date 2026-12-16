@@ -52,7 +52,9 @@ mart:
   validate:
     table_rules:
       mart_riepilogo_per_parte:
+        required_columns: [parte, n_articoli, n_commi_totali, commi_medi, n_disposizioni_transitorie, primo_articolo, ultimo_articolo]
         primary_key: [parte]
+        not_null: [parte]
         min_rows: 3
 
 validation:

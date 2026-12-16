@@ -23,7 +23,7 @@ def test_config_esiste():
 
 
 def test_config_schema_minimo():
-    """contract: nome dataset, raw revisioni, support open-politica, mart obbligatori."""
+    """contract: nome dataset, raw revisioni, support mart slim, mart obbligatori."""
     cfg = _load_yml()
     assert cfg["dataset"]["name"] == "iter_costituzionale"
     assert cfg["dataset"]["years"] == [2026]
@@ -32,17 +32,19 @@ def test_config_schema_minimo():
     assert "revisioni" in raw_names
 
     support = {s["name"]: s for s in cfg["support"]}
-    assert "senato_ddl" in support
-    assert "camera_ddl" in support
-    assert "camera_leggi" in support
-    for name in ("senato_ddl", "camera_ddl", "camera_leggi"):
+    assert set(support) == {"atti", "leggi_costituzionali"}
+    for name, table in (
+        ("atti", "mart_atti"),
+        ("leggi_costituzionali", "mart_leggi_costituzionali"),
+    ):
         entry = support[name]
         assert entry["type"] == "external"
-        # Forma dichiarativa registry (no URI GCS hardcoded nel config)
+        # Contratti mart slim: nessun clean multi-anno open-politica
         assert entry["repo"] == "open-politica"
-        assert entry["slug"] == name
-        assert entry["layer"] == "clean"
-        assert entry["years"] == [13, 14, 15, 16, 17, 18, 19]
+        assert entry["slug"] == "atti"
+        assert entry["layer"] == "mart"
+        assert entry["table"] == table
+        assert entry["years"] == [2026]
         assert "uri" not in entry
 
     tables = [t["name"] for t in cfg["mart"]["tables"]]
@@ -58,31 +60,13 @@ def test_config_schema_minimo():
 def test_sql_usa_placeholder_support():
     """policy: i SQL devono leggere i support via placeholder, non path hardcoded."""
     clean = CLEAN_SQL.read_text("utf-8")
-    assert "{support.senato_ddl.outputs}" in clean
-    assert "{support.camera_ddl.outputs}" in clean
-    assert "{support.camera_leggi.outputs}" in clean
+    assert "{support.atti.path}" in clean
+    assert "{support.leggi_costituzionali.path}" in clean
     assert "storage.googleapis.com" not in clean
     assert "../../open-politica" not in clean
-
-
-def test_support_external_resolves_from_registry():
-    """contract: repo+slug+layer risolvono allo stesso template URI GCS di prima."""
-    from lab_connectors.gcs.paths import https_url
-    from lab_connectors.registry.client import load_registry_local
-
-    workspace_root = REPO_ROOT.parents[1]
-    reg_path = workspace_root / "diritto-legge" / "open-politica" / "registry" / "registry.json"
-    if not reg_path.is_file():
-        return
-    reg = load_registry_local(reg_path)
-    for slug in ("senato_ddl", "camera_ddl", "camera_leggi"):
-        prefix = reg.prefix_for_slug(slug)
-        uri = https_url("clean", "clean_parquet", slug=slug, prefix=prefix, year="{year}")
-        expected = (
-            "https://storage.googleapis.com/dataciviclab-clean/"
-            f"open-politica/{slug}/{{year}}/{slug}_{{year}}_clean.parquet"
-        )
-        assert uri == expected, f"{slug}: {uri} != {expected}"
+    assert "senato_ddl" not in clean
+    assert "camera_ddl" not in clean
+    assert "camera_leggi.outputs" not in clean
 
 
 def test_clean_filtra_costituzionali():
