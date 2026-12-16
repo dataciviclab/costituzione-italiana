@@ -10,9 +10,9 @@
 
 ## Struttura
 
-- Clean: 22.428 righe, 13 colonne (partizione 2026; copertura 1956-2026).
-- Mart: `mart_relatore_per_annuale` (956), `mart_collegio_composizione` (84),
-  `mart_pronunce` (22.428), `mart_pronunce_testi` (22.428).
+- Clean: 22.453 righe, 13 colonne (partizione 2026; copertura 1956-2026).
+- Mart: `mart_relatore_per_annuale` (955), `mart_collegio_composizione` (84),
+  `mart_pronunce` (22.453), `mart_pronunce_testi` (22.453).
 
 ## Grano e chiave
 
@@ -24,11 +24,11 @@
 
 ## Qualità
 
-- Null nel clean: `relatore_pronuncia` 12, `redattore_pronuncia` 14.044,
-  `data_decisione` 3, `testo` 10.232, `dispositivo` 1; le altre 0.
-- `collegio` ed `epigrafe` sono valorizzati su tutte le 22.428 pronunce;
-  `testo` è presente per ~12.196 pronunce (54,4%, tutto il disponibile
-  upstream); il dispositivo è presente salvo 1 riga nello snapshot locale.
+- Null nel clean: `relatore_pronuncia` 48, `redattore_pronuncia` 14.080,
+  `data_decisione` 3, `testo` 10.236, `dispositivo` 1; le altre 0.
+- `collegio` è valorizzato su tutte le 22.453 pronunce; `testo` è presente per
+  12.217 pronunce (54,4%, tutto il disponibile upstream); il dispositivo è
+  presente salvo 1 riga nello snapshot locale.
 
 ## Mart leggeri
 
@@ -40,7 +40,10 @@
 
 ## Cautele
 
-- `redattore_pronuncia` è quasi sempre NULL (14.044/22.428): non usarlo come
+- `redattore_pronuncia` è quasi sempre NULL (14.080/22.453): non usarlo come
   chiave di join.
+- `relatore_pronuncia` è NULL in 48 pronunce (35 nel 2026): `mart_relatore_per_annuale`
+  le esclude (il relatore non è noto), mentre clean e `mart_pronunce` le
+  conservano.
 - `mart_collegio_composizione` raggruppa per `presidente` (solo righe con
   presidente non vuoto), non per collegio completo.

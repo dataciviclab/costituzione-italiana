@@ -120,6 +120,35 @@ def test_mart_massime_preview_tronca_e_estrae_primo_parametro_norma() -> None:
     assert r11[columns.index('testo_preview')] == 'breve'
 
 
+
+def test_mart_relatore_esclude_relatore_nullo() -> None:
+    """Un relatore sconosciuto (NULL) resta nel clean/mart_pronunce ma non
+    genera una riga nel mart per relatore (chiave non nulla)."""
+    con = duckdb.connect(":memory:")
+    try:
+        con.execute(
+            """CREATE TABLE clean_input AS SELECT * FROM (VALUES
+                (2026, NULL::VARCHAR, 'S'),
+                (2026, NULL::VARCHAR, 'S'),
+                (2026, NULL::VARCHAR, 'S'),
+                (2026, NULL::VARCHAR, 'S'),
+                (2026, NULL::VARCHAR, 'S'),
+                (2026, 'ROSSI', 'S'),
+                (2026, 'ROSSI', 'S'),
+                (2026, 'ROSSI', 'S'),
+                (2026, 'ROSSI', 'S'),
+                (2026, 'ROSSI', 'O')
+            ) t(anno_pronuncia, relatore_pronuncia, tipologia_pronuncia)"""
+        )
+        rows = con.execute(
+            _sql("datasets/pronunce/sql/mart/mart_relatore_per_annuale.sql")
+        ).fetchall()
+    finally:
+        con.close()
+    assert len(rows) == 1
+    assert rows[0][1] == "ROSSI"
+    assert rows[0][2] == 5
+
 def test_config_dichiara_i_nuovi_mart() -> None:
     pron = yaml.safe_load(
         (REPO_ROOT / 'datasets/pronunce/dataset.yml').read_text(encoding='utf-8')
