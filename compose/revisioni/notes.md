@@ -1,10 +1,13 @@
-# Note tecniche — revisioni_costituzionali
+# Note tecniche — revisioni_costituzionali_per_articolo
 
 ## Fonte
 
-- Leggi costituzionali dal 1947 dalla collezione `italia-corpus` (Normattiva):
-  compose sul mart IC `mart_revisioni_costituzionali` (support external
-  `repo: italia-corpus`, `slug: revisioni_costituzionali`, `layer: mart`).
+- Derivazione di `italia-corpus.revisioni_costituzionali` (Normattiva, pubblico
+  dominio con menzione della fonte): compose sul mart IC
+  `mart_revisioni_costituzionali` (support external `repo: italia-corpus`,
+  `slug: revisioni_costituzionali`, `layer: mart`).
+- Lo slug canonico `revisioni_costituzionali` è di `italia-corpus`; qui lo slug
+  è distinto e il prodotto proprio è il mart `mart_revisioni_per_articolo`.
 - L'estrazione degli articoli modificati vive in `italia-corpus`
   (`lab_tools.revisioni_costituzionali`): titolo con pattern espliciti
   (`Modifica all'articolo N`, `Modificazioni agli articoli …`, `Revisione

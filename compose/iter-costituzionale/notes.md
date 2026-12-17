@@ -5,7 +5,8 @@
 - Compose `iter_costituzionale` (categoria normativa): mette in relazione le
   proposte di DDL costituzionale di Camera e Senato con le leggi di revisione
   promulgate.
-- Raw: clean locale di `revisioni_costituzionali` (nessun download).
+- Raw: clean locale di `revisioni_costituzionali_per_articolo` (derivato da
+  `italia-corpus.revisioni_costituzionali`, nessun download).
 - Support external `open-politica`: `mart_atti` (DDL Camera/Senato con natura,
   stato e legge) e `mart_leggi_costituzionali` (leggi Camera → Normattiva),
   letti via `{support.*.path}`; nessun clean multi-anno open-politica.

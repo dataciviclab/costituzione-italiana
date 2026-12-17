@@ -35,7 +35,7 @@ def test_citazioni_config_legge_mart_ic():
 
 def test_revisioni_config_legge_mart_ic():
     cfg = _cfg("compose/revisioni/dataset.yml")
-    assert cfg["dataset"]["name"] == "revisioni_costituzionali"
+    assert cfg["dataset"]["name"] == "revisioni_costituzionali_per_articolo"
     assert cfg["dataset"]["time_coverage"] == {"start_year": 1947, "end_year": 2026}
     assert cfg["raw"] == {"enabled": False}
     support = cfg["support"]

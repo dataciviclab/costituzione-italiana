@@ -25,7 +25,7 @@ _registry = load_registry_local(str(REPO_ROOT / "registry" / "registry.json"))
 
 SLUGS = {
     "articoli": "articoli_costituzione",
-    "revisioni": "revisioni_costituzionali",
+    "revisioni": "revisioni_costituzionali_per_articolo",
     "atti_promovimento": "atti_promovimento_corte_costituzionale",
     "massime": "massime_corte_costituzionale",
     "citazioni_legislative": "citazioni_costituzionali",

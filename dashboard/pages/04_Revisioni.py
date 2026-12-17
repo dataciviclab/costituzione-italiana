@@ -1,4 +1,4 @@
-"""Revisioni — Le 50 leggi di revisione costituzionale dal 1948."""
+"""Revisioni — Le 50 leggi di revisione costituzionale dal 1947."""
 
 import altair as alt
 import pandas as pd
@@ -8,7 +8,7 @@ from sources import query
 
 st.title("🔧 Revisioni Costituzionali")
 st.markdown(
-    "50 leggi costituzionali dal 1948 a oggi. "
+    "50 leggi costituzionali dal 1947 a oggi. "
     "Quali articoli sono stati modificati più volte?"
 )
 

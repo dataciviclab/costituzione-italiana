@@ -34,4 +34,5 @@
   usare `articolo` come stringa o normalizzare.
 - Il dataset fotografa il testo vigente della Costituzione (fonte Wikisource):
   non è una serie storica delle revisioni; per quelle usare
-  `revisioni_costituzionali`.
+  `revisioni_costituzionali_per_articolo` (derivato da
+  `italia-corpus.revisioni_costituzionali`).

@@ -2,15 +2,18 @@ root: "../../out"
 schema_version: 1
 
 dataset:
-  name: "revisioni_costituzionali"
+  name: "revisioni_costituzionali_per_articolo"
   source_id: "normattiva"
   tags: [normativa, costituzione, revisioni, leggi-costituzionali]
   category: normativa
   description: >
-    Leggi costituzionali dal 1947 (collezione italia-corpus): revisioni,
-    statuti speciali e altre leggi costituzionali, con URN, data, titolo e
-    articoli modificati. Include 3 leggi pre-costituzionali del 1947 che la
-    fonte classifica come leggi costituzionali.
+    Derivazione di italia-corpus.revisioni_costituzionali (mart
+    mart_revisioni_costituzionali): le stesse 50 leggi costituzionali dal
+    1947 (revisioni, statuti speciali e altre leggi costituzionali, con URN,
+    data, titolo e articoli modificati), più il mart aggregato per articolo
+    modificato. Includono 3 leggi pre-costituzionali del 1947 classificate
+    dalla fonte come leggi costituzionali. Lo slug canonico
+    revisioni_costituzionali resta a italia-corpus.
   years: [2026]
   time_coverage:
     start_year: 1947
