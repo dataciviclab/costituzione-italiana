@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "costituzione-italiana",
   "source_repo": "dataciviclab/costituzione-italiana",
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "gcs": {
     "clean": "year",
     "prefix": "costituzione-italiana/"
@@ -73,7 +73,7 @@
         "articoli_costituzione__mart_riepilogo_per_parte"
       ],
       "last_run": {
-        "at": "2026-12-16T23:01:11.263337+00:00",
+        "at": "2026-12-17T16:24:03.437314+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -96,7 +96,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 930
+        "2026": 933
       },
       "columns": [
         {
@@ -161,7 +161,7 @@
         "atti_promovimento_corte_costituzionale__mart_tipi_giudizio_per_annuale"
       ],
       "last_run": {
-        "at": "2026-12-16T23:01:12.151613+00:00",
+        "at": "2026-12-17T16:24:04.565496+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -226,7 +226,7 @@
         "citazioni_costituzionali__mart_citazioni_per_articolo"
       ],
       "last_run": {
-        "at": "2026-12-16T23:02:16.463317+00:00",
+        "at": "2026-12-17T16:25:22.288949+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -302,7 +302,7 @@
         "giudici_corte_costituzionale__mart_giudici_per_origine"
       ],
       "last_run": {
-        "at": "2026-12-16T23:01:15.991031+00:00",
+        "at": "2026-12-17T16:24:08.757241+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -474,7 +474,7 @@
         "iter_costituzionale__mart_iter_ddl"
       ],
       "last_run": {
-        "at": "2026-12-16T23:02:19.236408+00:00",
+        "at": "2026-12-17T16:25:25.295573+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -497,7 +497,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 46728
+        "2026": 46731
       },
       "columns": [
         {
@@ -580,7 +580,7 @@
         "massime_corte_costituzionale__mart_massime_preview"
       ],
       "last_run": {
-        "at": "2026-12-16T23:01:17.483256+00:00",
+        "at": "2026-12-17T16:24:10.530597+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -679,7 +679,7 @@
         "pronunce_corte_costituzionale__mart_pronunce_testi"
       ],
       "last_run": {
-        "at": "2026-12-16T23:01:35.709525+00:00",
+        "at": "2026-12-17T16:24:32.958586+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -750,6 +750,71 @@
       }
     },
     {
+      "slug": "revisioni_costituzionali_per_articolo",
+      "name": "Revisioni Costituzionali Per Articolo",
+      "description": "Derivazione di italia-corpus.revisioni_costituzionali (mart mart_revisioni_costituzionali): le stesse 50 leggi costituzionali dal 1947 (revisioni, statuti speciali e altre leggi costituzionali, con URN, data, titolo e articoli modificati), più il mart aggregato per articolo modificato. Includono 3 leggi pre-costituzionali del 1947 classificate dalla fonte come leggi costituzionali. Lo slug canonico revisioni_costituzionali resta a italia-corpus.\n",
+      "source_id": "normattiva",
+      "tags": [
+        "normativa",
+        "costituzione",
+        "revisioni",
+        "leggi-costituzionali"
+      ],
+      "category": "normativa",
+      "period": {
+        "start": 1947,
+        "end": 2026
+      },
+      "partitions": {
+        "2026": 50
+      },
+      "columns": [
+        {
+          "name": "urn",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "codice_redazionale",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "data",
+          "type": "DATE",
+          "role": "dimension"
+        },
+        {
+          "name": "titolo",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "articoli_modificati",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "n_articoli",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "tipo",
+          "type": "VARCHAR",
+          "role": "dimension"
+        }
+      ],
+      "mart_refs": [
+        "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo"
+      ],
+      "last_run": {
+        "at": "2026-12-17T16:25:20.077763+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
+    },
+    {
       "slug": "sentenze_complete",
       "name": "Sentenze Complete",
       "description": "SentenzeComplete: pronunce della Corte Costituzionaliunite con massime (esiti, parametri, norme) e anagrafica giudici (eletto_da). Una riga per pronuncia × massima.\n",
@@ -768,7 +833,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 46786
+        "2026": 46788
       },
       "columns": [
         {
@@ -887,7 +952,7 @@
         "sentenze_complete__mart_sentenze_per_articolo"
       ],
       "last_run": {
-        "at": "2026-12-16T23:02:33.585686+00:00",
+        "at": "2026-12-17T16:25:42.081931+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1112,8 +1177,8 @@
       ]
     },
     {
-      "slug": "revisioni_costituzionali__mart_revisioni_per_articolo",
-      "dataset": "revisioni_costituzionali",
+      "slug": "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo",
+      "dataset": "revisioni_costituzionali_per_articolo",
       "table": "mart_revisioni_per_articolo",
       "layout": "year",
       "year": 2026,
