@@ -1,6 +1,6 @@
 -- CLEAN: iter_costituzionale — DDL costituzionali × revisioni promulgate
 --
--- raw_input = revisioni_costituzionali clean (questo repo)
+-- raw_input = clean di revisioni_costituzionali_per_articolo (questo repo)
 -- support   = atti (mart_atti) + leggi_costituzionali (mart_leggi_costituzionali) open-politica
 --
 -- Una riga per proposta DDL (camera/senato), con campi revisioni matchati.

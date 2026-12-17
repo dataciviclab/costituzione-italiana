@@ -45,7 +45,7 @@ raw:
     - name: "revisioni"
       type: "local_file"
       args:
-        path: "../../out/data/clean/revisioni_costituzionali/2026/revisioni_costituzionali_2026_clean.parquet"
+        path: "../../out/data/clean/revisioni_costituzionali_per_articolo/2026/revisioni_costituzionali_per_articolo_2026_clean.parquet"
         filename: "revisioni.parquet"
       primary: true
 

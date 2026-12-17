@@ -30,6 +30,11 @@ def test_config_schema_minimo():
 
     raw_names = [s["name"] for s in cfg["raw"]["sources"]]
     assert "revisioni" in raw_names
+    rev_raw = next(s for s in cfg["raw"]["sources"] if s["name"] == "revisioni")
+    assert (
+        "clean/revisioni_costituzionali_per_articolo/2026/"
+        "revisioni_costituzionali_per_articolo_2026_clean.parquet"
+    ) in rev_raw["args"]["path"]
 
     support = {s["name"]: s for s in cfg["support"]}
     assert set(support) == {"atti", "leggi_costituzionali"}

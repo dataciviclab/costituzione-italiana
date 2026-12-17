@@ -94,7 +94,7 @@ per i consumer: [docs/dati.md](docs/dati.md).
 | Dataset | Fonte | Licenza |
 |---|---|---|
 | Articoli | Wikisource | CC BY-SA 3.0 |
-| Revisioni, Citazioni | italia-corpus (Normattiva) | — |
+| Revisioni, Citazioni | italia-corpus (Normattiva) | pubblico dominio (Normattiva, menzione fonte) |
 | Pronunce, Massime, Giudici, Atti | dati.cortecostituzionale.it | CC BY-SA 3.0 |
 | Codice | MIT | — |
 
