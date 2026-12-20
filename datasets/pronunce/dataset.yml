@@ -19,6 +19,8 @@ raw:
   sources:
     - name: "pronunce_xml"
       type: "script"
+      purpose: archive_select
+      reason: "3 ZIP storici (1956-oggi) XML: parsing pronunce con collegio, epigrafe e testo"
       args:
         command: "python3 ../scripts/importa-pronunce.py --output-dir ."
         output: "pronunce.parquet"

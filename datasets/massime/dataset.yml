@@ -20,6 +20,8 @@ raw:
   sources:
     - name: "massime_xml"
       type: "script"
+      purpose: archive_select
+      reason: "3 ZIP storici (1956-oggi) XML: parsing massime con parametri/norme JSON"
       args:
         command: "python3 ../scripts/importa-massime.py --output-dir ."
         output: "massime.parquet"

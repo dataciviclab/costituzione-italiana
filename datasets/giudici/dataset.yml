@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "anagrafica_giudici"
       type: "script"
+      purpose: archive_select
+      reason: "ZIP Anagrafica Giudici: parsing XML dell'anagrafica ufficiale"
       args:
         command: "python3 ../scripts/importa-giudici.py --output-dir ."
         output: "giudici.parquet"
