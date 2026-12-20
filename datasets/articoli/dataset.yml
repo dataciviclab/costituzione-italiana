@@ -16,6 +16,8 @@ raw:
   sources:
     - name: "articoli_md"
       type: "script"
+      purpose: format_parse
+      reason: "Parse di Costituzione.md (Wikisource) in articoli/disposizioni con heading, commi e testo"
       args:
         command: "python3 ../scripts/estrai-articoli.py -i ../../Costituzione.md --output-dir ."
         output: "articoli.parquet"

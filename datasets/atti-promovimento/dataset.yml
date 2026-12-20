@@ -22,6 +22,8 @@ raw:
   sources:
     - name: "atti_promovimento_xml"
       type: "script"
+      purpose: archive_select
+      reason: "4 ZIP registri pendenti (ordinanze, ricorsi, conflitti) con parsing XML (dedup in clean.sql)"
       args:
         command: "python3 ../scripts/importa-corte-costituzionale.py --output-dir ."
         output: "atti-promovimento.parquet"
