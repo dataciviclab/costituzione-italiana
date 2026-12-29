@@ -31,6 +31,7 @@ jobs:
       run-command: "make run-all"
       install-extras: "dev,pipeline"
       extra-env: "TOOLKIT_ALLOW_SCRIPT_SOURCE=1"
+      archive-raw-runs: "true"
     permissions:
       contents: write
       pull-requests: write
