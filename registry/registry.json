@@ -73,7 +73,7 @@
         "articoli_costituzione__mart_riepilogo_per_parte"
       ],
       "last_run": {
-        "at": "2026-12-29T18:24:03.625661+00:00",
+        "at": "2026-12-29T20:02:09.015951+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -161,7 +161,7 @@
         "atti_promovimento_corte_costituzionale__mart_tipi_giudizio_per_annuale"
       ],
       "last_run": {
-        "at": "2026-12-29T18:24:04.757964+00:00",
+        "at": "2026-12-29T20:02:10.282625+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -226,7 +226,7 @@
         "citazioni_costituzionali__mart_citazioni_per_articolo"
       ],
       "last_run": {
-        "at": "2026-12-29T18:25:24.477171+00:00",
+        "at": "2026-12-29T20:03:28.566850+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -302,7 +302,7 @@
         "giudici_corte_costituzionale__mart_giudici_per_origine"
       ],
       "last_run": {
-        "at": "2026-12-29T18:24:11.049342+00:00",
+        "at": "2026-12-29T20:02:14.652765+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -474,7 +474,7 @@
         "iter_costituzionale__mart_iter_ddl"
       ],
       "last_run": {
-        "at": "2026-12-29T18:25:27.844191+00:00",
+        "at": "2026-12-29T20:03:31.810461+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -580,7 +580,7 @@
         "massime_corte_costituzionale__mart_massime_preview"
       ],
       "last_run": {
-        "at": "2026-12-29T18:24:12.743323+00:00",
+        "at": "2026-12-29T20:02:16.516851+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -679,7 +679,7 @@
         "pronunce_corte_costituzionale__mart_pronunce_testi"
       ],
       "last_run": {
-        "at": "2026-12-29T18:24:33.616461+00:00",
+        "at": "2026-12-29T20:02:37.335706+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -744,7 +744,7 @@
         "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo"
       ],
       "last_run": {
-        "at": "2026-12-29T18:25:21.673786+00:00",
+        "at": "2026-12-29T20:03:25.982614+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -887,7 +887,7 @@
         "sentenze_complete__mart_sentenze_per_articolo"
       ],
       "last_run": {
-        "at": "2026-12-29T18:25:43.960998+00:00",
+        "at": "2026-12-29T20:03:50.569601+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
