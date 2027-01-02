@@ -1,9 +1,10 @@
 """Giudici — L'anagrafica dei giudici costituzionali e la loro provenienza."""
 
 import altair as alt
+import pandas as pd
 import streamlit as st
 from lab_connectors.formatters import fmt_num
-from sources import query
+from sources import load_mart
 
 st.title("🏛️ Giudici della Corte Costituzionale")
 st.markdown(
@@ -12,39 +13,40 @@ st.markdown(
     "Ecco come si distribuiscono per origine e nel tempo."
 )
 
+# ── Dati (MART giudici) ─────────────────────────────────────────────
+df_g = load_mart("giudici", "mart_giudici").copy()
+df_g["data_nomina"] = pd.to_datetime(df_g["data_nomina"])
+df_g["data_cessazione"] = pd.to_datetime(df_g["data_cessazione"])
+origini = df_g["eletto_da"].dropna()
+origini = origini[origini.str.strip() != ""]
+
 # ── KPI ─────────────────────────────────────────────────────────────
-df_kpi = query("""
-    SELECT
-        COUNT(*) AS n_giudici,
-        COUNT(DISTINCT eletto_da) AS n_origini,
-        SUM(CASE WHEN data_cessazione IS NOT NULL THEN 1 ELSE 0 END) AS n_cessati,
-        SUM(CASE WHEN data_cessazione IS NULL THEN 1 ELSE 0 END) AS n_in_carica
-    FROM giudici
-""")
-k = df_kpi.iloc[0]
+n_giudici = len(df_g)
+n_origini = int(origini.nunique())
+n_cessati = int(df_g["data_cessazione"].notna().sum())
+n_in_carica = int(df_g["data_cessazione"].isna().sum())
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("👤 Giudici", fmt_num(int(k["n_giudici"])))
-k2.metric("🏛️ Origini", fmt_num(int(k["n_origini"])))
-k3.metric("✅ In carica", fmt_num(int(k["n_in_carica"])))
-k4.metric("🔚 Cessati", fmt_num(int(k["n_cessati"])))
+k1.metric("👤 Giudici", fmt_num(n_giudici))
+k2.metric("🏛️ Origini", fmt_num(n_origini))
+k3.metric("✅ In carica", fmt_num(n_in_carica))
+k4.metric("🔚 Cessati", fmt_num(n_cessati))
 
 st.markdown("---")
 
 # ── Distribuzione per origine ───────────────────────────────────────
 st.subheader("🗳️ Giudici per ente elettore")
 
-df_orig = query("""
-    SELECT
-        eletto_da,
-        COUNT(*) AS n_giudici,
-        MIN(data_nomina) AS prima_nomina,
-        MAX(data_nomina) AS ultima_nomina
-    FROM giudici
-    WHERE eletto_da IS NOT NULL AND eletto_da != ''
-    GROUP BY eletto_da
-    ORDER BY n_giudici DESC
-""")
+df_orig = (
+    df_g[df_g["eletto_da"].notna() & (df_g["eletto_da"].str.strip() != "")]
+    .groupby("eletto_da", as_index=False)
+    .agg(
+        n_giudici=("nome_cognome", "count"),
+        prima_nomina=("data_nomina", "min"),
+        ultima_nomina=("data_nomina", "max"),
+    )
+    .sort_values("n_giudici", ascending=False)
+)
 
 col1, col2 = st.columns(2)
 with col1:
@@ -71,7 +73,7 @@ with col1:
         )
         .properties(height=250)
     )
-    st.altair_chart(chart_orig, width='stretch')
+    st.altair_chart(chart_orig, width="stretch")
 
 with col2:
     for _, row in df_orig.iterrows():
@@ -82,16 +84,14 @@ st.markdown("---")
 # ── Nomine per decennio ─────────────────────────────────────────────
 st.subheader("📅 Nomine per decennio")
 
-df_decennio = query("""
-    SELECT
-        (year(data_nomina) // 10) * 10 AS decennio,
-        eletto_da,
-        COUNT(*) AS n_nomine
-    FROM giudici
-    WHERE data_nomina IS NOT NULL
-    GROUP BY 1, 2
-    ORDER BY 1, 3 DESC
-""")
+df_dec = df_g[df_g["data_nomina"].notna()].copy()
+df_dec["decennio"] = (df_dec["data_nomina"].dt.year // 10) * 10
+df_decennio = (
+    df_dec.groupby(["decennio", "eletto_da"], dropna=False, as_index=False)
+    .size()
+    .rename(columns={"size": "n_nomine"})
+    .sort_values(["decennio", "n_nomine"], ascending=[True, False])
+)
 
 if not df_decennio.empty:
     chart_dec = (
@@ -101,31 +101,37 @@ if not df_decennio.empty:
             x=alt.X("decennio:O", title="Decennio"),
             y=alt.Y("n_nomine:Q", title="N. nomine"),
             color=alt.Color("eletto_da:N", title="Eletto da"),
-            tooltip=["decennio", "eletto_da", alt.Tooltip("n_nomine:Q", title="Nomine", format=",")],
+            tooltip=[
+                "decennio",
+                "eletto_da",
+                alt.Tooltip("n_nomine:Q", title="Nomine", format=","),
+            ],
         )
         .properties(height=300)
     )
-    st.altair_chart(chart_dec, width='stretch')
+    st.altair_chart(chart_dec, width="stretch")
 
 st.markdown("---")
 
 # ── Elenco completo ─────────────────────────────────────────────────
 st.subheader("📋 Elenco giudici")
 
-df_elenco = query("""
-    SELECT
-        nome_cognome,
-        titolo,
-        eletto_da,
-        data_nomina,
-        data_giuramento,
-        data_cessazione,
-        CASE WHEN data_cessazione IS NULL THEN 'In carica' ELSE 'Cessato' END AS stato
-    FROM giudici
-    ORDER BY data_nomina DESC
-""")
+df_elenco = df_g[
+    [
+        "nome_cognome",
+        "titolo",
+        "eletto_da",
+        "data_nomina",
+        "data_giuramento",
+        "data_cessazione",
+    ]
+].copy()
+df_elenco["stato"] = df_elenco["data_cessazione"].isna().map(
+    {True: "In carica", False: "Cessato"}
+)
+df_elenco = df_elenco.sort_values("data_nomina", ascending=False, na_position="last")
 
-st.dataframe(df_elenco, width='stretch', hide_index=True)
+st.dataframe(df_elenco, width="stretch", hide_index=True)
 
 st.caption(
     "Fonte: dati.cortecostituzionale.it · CC BY-SA 3.0 · "

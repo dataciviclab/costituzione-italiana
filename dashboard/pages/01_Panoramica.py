@@ -4,36 +4,28 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from lab_connectors.formatters import fmt_num
-from sources import query
+from sources import load_mart
 
 st.title("📊 La Costituzione in Numeri")
 
-# ── KPI ─────────────────────────────────────────────────────────────
-df_kpi = query("""
-    SELECT
-        (SELECT COUNT(*) FROM articoli) AS n_articoli,
-        (SELECT COUNT(*) FROM revisioni) AS n_modifiche,
-        (SELECT COUNT(*) FROM atti_promovimento) AS n_giudizi,
-        (SELECT SUM(peso) FROM citazioni_legislative) AS n_citazioni,
-        (SELECT COUNT(*) FROM pronunce) AS n_pronunce
-""")
-k = df_kpi.iloc[0]
-n_articoli = int(k["n_articoli"])
-n_modifiche = int(k["n_modifiche"])
-n_giudizi = int(k["n_giudizi"])
-n_citazioni = int(k["n_citazioni"])
-n_pronunce = int(k["n_pronunce"])
+# ── KPI (solo MART) ─────────────────────────────────────────────────
+df_art = load_mart("articoli", "mart_articoli")
+df_rev = load_mart("revisioni", "mart_revisioni_elenco")
+df_atti = load_mart("atti_promovimento", "mart_atti_promovimento")
+df_cit = load_mart("citazioni_legislative", "mart_citazioni")
+df_pron = load_mart("pronunce", "mart_pronunce")
+df_esiti = load_mart("massime", "mart_esiti")
 
-df_esiti = query("""
-    SELECT
-        SUM(CASE WHEN esito = 'illegittimo' THEN 1 ELSE 0 END) AS n_accolte,
-        SUM(CASE WHEN esito IN ('non_fondata', 'manifestamente_infondata') THEN 1 ELSE 0 END) AS n_respinte,
-        SUM(CASE WHEN esito = 'inammissibile' THEN 1 ELSE 0 END) AS n_inammissibili
-    FROM massime
-""")
-n_accolte = int(df_esiti.iloc[0]["n_accolte"])
-n_respinte = int(df_esiti.iloc[0]["n_respinte"])
-n_inammissibili = int(df_esiti.iloc[0]["n_inammissibili"])
+n_articoli = len(df_art)
+n_modifiche = len(df_rev)
+n_giudizi = len(df_atti)
+n_citazioni = int(df_cit["peso"].sum())
+n_pronunce = len(df_pron)
+
+esiti = dict(zip(df_esiti["esito"], df_esiti["n_massime"], strict=True))
+n_accolte = int(esiti.get("illegittimo", 0))
+n_respinte = int(esiti.get("non_fondata", 0) + esiti.get("manifestamente_infondata", 0))
+n_inammissibili = int(esiti.get("inammissibile", 0))
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("📜 Articoli", fmt_num(n_articoli))
@@ -58,17 +50,18 @@ parti_order = [
     "Parte seconda: ordinamento della repubblica",
 ]
 
-df_heat = query("""
-    SELECT
-        a.parte,
-        a.articolo,
-        a.heading,
-        COUNT(*) AS n_giudizi
-    FROM atti_promovimento ap
-    JOIN articoli a ON TRY_CAST(ap.parametro_articolo AS BIGINT) = a.articolo
-    WHERE ap.parametro_articolo IS NOT NULL
-    GROUP BY 1, 2, 3
-""")
+df_heat = (
+    df_atti[df_atti["parametro_articolo"].notna()]
+    .groupby("parametro_articolo", as_index=False)
+    .size()
+    .rename(columns={"size": "n_giudizi"})
+)
+df_heat["parametro_articolo"] = df_heat["parametro_articolo"].astype(int)
+df_ref = df_art[df_art["articolo"].notna()][["articolo", "parte", "heading"]].copy()
+df_ref["articolo"] = df_ref["articolo"].astype(int)
+df_heat = df_heat.merge(
+    df_ref, left_on="parametro_articolo", right_on="articolo", how="inner"
+)
 df_heat["parte_ord"] = pd.Categorical(df_heat["parte"], categories=parti_order, ordered=True)
 
 col_left, col_right = st.columns(2)
@@ -86,13 +79,18 @@ with col_left:
         .encode(
             x=alt.X("n_articoli:Q", title="N. articoli"),
             y=alt.Y("parte_ord:N", title="", sort=parti_order),
-            color=alt.Color("parte_ord:N", legend=None, scale=alt.Scale(
-                domain=parti_order, range=["#2563eb", "#059669", "#d97706"],
-            )),
+            color=alt.Color(
+                "parte_ord:N",
+                legend=None,
+                scale=alt.Scale(
+                    domain=parti_order,
+                    range=["#2563eb", "#059669", "#d97706"],
+                ),
+            ),
         )
         .properties(height=180)
     )
-    st.altair_chart(chart_parti, width='stretch')
+    st.altair_chart(chart_parti, width="stretch")
 
 with col_right:
     st.markdown("**Giudizi per parte**")
@@ -102,13 +100,18 @@ with col_right:
         .encode(
             x=alt.X("n_giudizi:Q", title="N. giudizi"),
             y=alt.Y("parte_ord:N", title="", sort=parti_order),
-            color=alt.Color("parte_ord:N", legend=None, scale=alt.Scale(
-                domain=parti_order, range=["#2563eb", "#059669", "#d97706"],
-            )),
+            color=alt.Color(
+                "parte_ord:N",
+                legend=None,
+                scale=alt.Scale(
+                    domain=parti_order,
+                    range=["#2563eb", "#059669", "#d97706"],
+                ),
+            ),
         )
         .properties(height=180)
     )
-    st.altair_chart(chart_giudizi, width='stretch')
+    st.altair_chart(chart_giudizi, width="stretch")
 
 st.markdown("---")
 
@@ -130,19 +133,18 @@ chart_top = (
     )
     .properties(height=300)
 )
-st.altair_chart(chart_top, width='stretch')
+st.altair_chart(chart_top, width="stretch")
 
 st.markdown("---")
 
 # ── Top citazioni ───────────────────────────────────────────────────
 st.subheader("📝 Articoli più citati nella legislazione")
 
-df_cit_top = query("""
-    SELECT a.heading, SUM(c.peso) AS n_citazioni
-    FROM citazioni_legislative c
-    JOIN articoli a ON c.articolo = a.articolo
-    GROUP BY 1 ORDER BY 2 DESC LIMIT 10
-""")
+df_cit_top = load_mart("citazioni_legislative", "mart_citazioni_per_articolo")[
+    ["articolo", "n_citazioni"]
+]
+df_cit_top = df_cit_top.merge(df_ref[["articolo", "heading"]], on="articolo", how="left")
+df_cit_top = df_cit_top.nlargest(10, "n_citazioni")[["heading", "n_citazioni"]]
 
 chart_cit = (
     alt.Chart(df_cit_top)
@@ -154,7 +156,7 @@ chart_cit = (
     )
     .properties(height=300)
 )
-st.altair_chart(chart_cit, width='stretch')
+st.altair_chart(chart_cit, width="stretch")
 
 st.caption(
     "Fonte: costituzione-italiana · DataCivicLab · "

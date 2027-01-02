@@ -72,6 +72,10 @@ mart:
     # contratto consumer: una riga per massima con anteprima e primo parametro/norma
     - name: "mart_massime_preview"
       sql: "sql/mart/mart_massime_preview.sql"
+    - name: "mart_esiti"
+      sql: "sql/mart/mart_esiti.sql"
+    - name: "mart_massime_esiti_per_articolo"
+      sql: "sql/mart/mart_massime_esiti_per_articolo.sql"
   required_tables:
     - "mart_sentenze_per_annuale"
     - "mart_parametri_per_annuale"
@@ -79,6 +83,8 @@ mart:
     - "mart_massime_parametri"
     - "mart_massime_norme"
     - "mart_massime_preview"
+    - "mart_esiti"
+    - "mart_massime_esiti_per_articolo"
   validate:
     table_rules:
       mart_sentenze_per_annuale:
@@ -111,6 +117,16 @@ mart:
         primary_key: [id_massima]
         not_null: [id_massima, anno_pronuncia, numero_pronuncia]
         min_rows: 40000
+      mart_esiti:
+        required_columns: [esito, n_massime]
+        primary_key: [esito]
+        not_null: [esito, n_massime]
+        min_rows: 5
+      mart_massime_esiti_per_articolo:
+        required_columns: [parametro_articolo, esito, n_massime]
+        primary_key: [parametro_articolo, esito]
+        not_null: [parametro_articolo, esito, n_massime]
+        min_rows: 100
 
 validation:
   fail_on_error: true

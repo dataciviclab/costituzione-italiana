@@ -10,11 +10,11 @@
 
 ## Struttura
 
-- Clean: 46.718 righe, 22 colonne (partizione 2026; copertura 1956-2026):
+- Clean: 46.776 righe, 22 colonne (partizione 2026; copertura 1956-2026):
   una riga per pronuncia × massima (`anno_pronuncia`, `numero_pronuncia`,
   `id_massima`).
 - Mart: `mart_relatore_esiti` (121 righe), `mart_sentenze_per_articolo`
-  (123 righe).
+  (123 righe), `mart_sentenze_complete_sintesi` (1 riga).
 
 ## Grano e chiave
 
@@ -28,14 +28,16 @@
 ## Qualità
 
 - Null nel clean: `redattore_pronuncia` 25.711, `relatore_pronuncia` 59,
-  `id_massima`/`esito`/`tipologia_giudizio`/`parametri`/`norme` 53,
-  `data_decisione` 3, `dispositivo` 1, e vari campi giudice/relatore
-  (1.962 su `presidente_*`).
+  `id_massima` 27, `data_decisione` 3, `dispositivo` 1, e vari campi
+  giudice/relatore (1.962 su `presidente_*`).
 - `esito` e `tipologia_giudizio` arrivano dalle massime; `parametri` e `norme`
   restano JSON (due liste indipendenti).
 - `n_articoli_diversi` in `mart_relatore_esiti` esplode i soli parametri
   `Costituzione`; `mart_sentenze_per_articolo` esplode i parametri Costituzione
   per articolo (senza prodotto cartesiano con le norme).
+- `mart_relatore_esiti` include `relatore_eletto_da` (8 relatori nulli);
+  `mart_sentenze_complete_sintesi`: 46.776 righe, 22.428 sentenze, 130 relatori,
+  2.192 pronunce illegittime distinte, 4.615 massime illegittime.
 
 ## Cautele
 

@@ -57,8 +57,11 @@ mart:
   tables:
     - name: "mart_revisioni_per_articolo"
       sql: "sql/mart/mart_revisioni_per_articolo.sql"
+    - name: "mart_revisioni_elenco"
+      sql: "sql/mart/mart_revisioni_elenco.sql"
   required_tables:
     - "mart_revisioni_per_articolo"
+    - "mart_revisioni_elenco"
   validate:
     table_rules:
       mart_revisioni_per_articolo:
@@ -66,6 +69,11 @@ mart:
         primary_key: [articolo]
         not_null: [articolo]
         min_rows: 10
+      mart_revisioni_elenco:
+        required_columns: [urn, codice_redazionale, data, titolo, articoli_modificati, n_articoli, tipo]
+        primary_key: [urn]
+        not_null: [urn, data, titolo]
+        min_rows: 40
 
 validation:
   fail_on_error: true

@@ -11,11 +11,12 @@
 
 ## Struttura
 
-- Clean: 880 righe, 11 colonne (`tipo`, `anno`, `numero_atto`, `numero_parte`,
+- Clean: 904 righe, 11 colonne (`tipo`, `anno`, `numero_atto`, `numero_parte`,
   `parametro_articolo`, `parametro_comma`, `norma_descrizione`, `norma_numero`,
   `norma_articolo`, `norme_str`, `n_norme`; partizione 2026).
-- Mart: `mart_parametri_per_annuale` (83 righe),
-  `mart_tipi_giudizio_per_annuale` (10 righe).
+- Mart: `mart_parametri_per_annuale` (86 righe),
+  `mart_tipi_giudizio_per_annuale` (10 righe), `mart_atti_promovimento`
+  (904 righe, lookup/dettaglio per la pagina Articolo).
 
 ## Grano e chiave
 
@@ -23,12 +24,14 @@
   `[tipo, anno, numero_atto, numero_parte, parametro_articolo,
   parametro_comma]` (0 duplicati).
 - Mart: `mart_parametri_per_annuale` chiave `[anno, parametro_articolo]`;
-  `mart_tipi_giudizio_per_annuale` chiave `[anno, tipo]`.
+  `mart_tipi_giudizio_per_annuale` chiave `[anno, tipo]`;
+  `mart_atti_promovimento` chiave composita clean
+  `[tipo, anno, numero_atto, numero_parte, parametro_articolo, parametro_comma]`.
 
 ## Qualità
 
-- Null nel clean: `parametro_comma` 521, `norma_descrizione` 2,
-  `norma_numero` 164, `norma_articolo` 38; le altre colonne 0.
+- Null nel clean: `parametro_comma` 534, `norma_descrizione` 0,
+  `norma_numero` 186, `norma_articolo` 40; le altre colonne 0.
 - `parametro_comma` è parte della chiave naturale anche quando NULL (il
   parametro è stato evocato senza comma specificato).
 

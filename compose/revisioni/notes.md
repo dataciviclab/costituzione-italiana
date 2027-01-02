@@ -22,13 +22,15 @@
   `articoli_modificati`, `n_articoli`, `tipo`; partizione 2026; copertura
   1947-02-21 … 2026-05-18, con 3 leggi pre-costituzionali del 1947 e 2 leggi
   del 2026 classificate dalla fonte come leggi costituzionali).
-- Mart: `mart_revisioni_per_articolo` (40 righe).
+- Mart: `mart_revisioni_per_articolo` (40 righe), `mart_revisioni_elenco`
+  (50 righe, lookup/dimensione per le pagine Revisioni e Articolo).
 
 ## Grano e chiave
 
 - Clean: una riga per legge, chiave `[urn]` (0 duplicati, 0 null).
 - Mart: `mart_revisioni_per_articolo` chiave `[articolo]`: una riga per
-  articolo della Costituzione modificato, con `n_modifiche`.
+  articolo della Costituzione modificato, con `n_modifiche`;
+  `mart_revisioni_elenco` chiave `[urn]` (proiezione 1:1 del clean).
 
 ## Qualità
 

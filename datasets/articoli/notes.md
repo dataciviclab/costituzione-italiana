@@ -12,14 +12,17 @@
 
 - Clean: 157 righe, 8 colonne (`articolo`, `disposizione`, `parte`, `titolo`,
   `sezione`, `heading`, `testo`, `commi`).
-- Mart: `mart_riepilogo_per_parte` (4 righe).
+- Mart: `mart_riepilogo_per_parte` (4 righe), `mart_articoli` (157 righe,
+  lookup/dimensione per le pagine Panoramica e Articolo).
 
 ## Grano e chiave
 
 - Clean: una riga per articolo/disposizione, chiave
   `[parte, disposizione, articolo]` (0 duplicati). `disposizione` distingue
   le transitorie; `parte` è la parte della Costituzione.
-- Mart: `mart_riepilogo_per_parte` chiave `[parte]`.
+- Mart: `mart_riepilogo_per_parte` chiave `[parte]`; `mart_articoli` stessa
+  chiave composita `[parte, disposizione, articolo]` (18 transitorie con
+  `articolo` NULL).
 
 ## Qualità
 
@@ -30,8 +33,9 @@
 
 ## Cautele
 
-- `articolo` è VARCHAR: può essere non numerico; per join con altri dataset
-  usare `articolo` come stringa o normalizzare.
+- `articolo` è INTEGER ma NULL nelle 18 disposizioni transitorie: per join
+  con altri dataset usare `TRY_CAST` o la chiave composita; la pagina Articolo
+  filtra `articolo IS NOT NULL` (139 opzioni).
 - Il dataset fotografa il testo vigente della Costituzione (fonte Wikisource):
   non è una serie storica delle revisioni; per quelle usare
   `revisioni_costituzionali_per_articolo` (derivato da

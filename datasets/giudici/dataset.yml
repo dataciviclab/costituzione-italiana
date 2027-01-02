@@ -50,8 +50,11 @@ mart:
   tables:
     - name: "mart_giudici_per_origine"
       sql: "sql/mart/mart_giudici_per_origine.sql"
+    - name: "mart_giudici"
+      sql: "sql/mart/mart_giudici.sql"
   required_tables:
     - "mart_giudici_per_origine"
+    - "mart_giudici"
   validate:
     table_rules:
       mart_giudici_per_origine:
@@ -59,6 +62,11 @@ mart:
         primary_key: [eletto_da]
         not_null: [eletto_da]
         min_rows: 3
+      mart_giudici:
+        required_columns: [nome_cognome, cognome, nome, titolo, eletto_da, data_nomina, data_giuramento, data_cessazione]
+        primary_key: [nome_cognome]
+        not_null: [nome_cognome]
+        min_rows: 100
 
 validation:
   fail_on_error: true

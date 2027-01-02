@@ -49,8 +49,11 @@ mart:
   tables:
     - name: "mart_riepilogo_per_parte"
       sql: "sql/mart/mart_riepilogo_per_parte.sql"
+    - name: "mart_articoli"
+      sql: "sql/mart/mart_articoli.sql"
   required_tables:
     - "mart_riepilogo_per_parte"
+    - "mart_articoli"
   validate:
     table_rules:
       mart_riepilogo_per_parte:
@@ -58,6 +61,11 @@ mart:
         primary_key: [parte]
         not_null: [parte]
         min_rows: 3
+      mart_articoli:
+        required_columns: [articolo, disposizione, parte, titolo, sezione, heading, testo, commi]
+        primary_key: [parte, disposizione, articolo]
+        not_null: [parte, heading, testo]
+        min_rows: 100
 
 validation:
   fail_on_error: true
