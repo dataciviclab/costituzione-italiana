@@ -7,6 +7,7 @@
 WITH relatori AS (
     SELECT
         relatore_pronuncia,
+        MAX(relatore_eletto_da) AS relatore_eletto_da,
         COUNT(DISTINCT (anno_pronuncia, numero_pronuncia)) AS n_pronunce,
         COUNT(DISTINCT CASE
             WHEN esito = 'illegittimo' THEN (anno_pronuncia, numero_pronuncia)
@@ -32,6 +33,7 @@ articoli AS (
 
 SELECT
     r.relatore_pronuncia,
+    r.relatore_eletto_da,
     r.n_pronunce,
     r.n_illegittime,
     ROUND(r.n_illegittime * 100.0 / NULLIF(r.n_pronunce, 0), 1) AS pct_illegittime,

@@ -8,20 +8,22 @@
   `fonte_collezione` e `contesto` oltre a filename, anno, tipo, articolo e
   `peso`. Nessun clean completo scaricato.
 - Una riga per atto × articolo della Costituzione, con numero di occorrenze
-  (`peso`). Copre le 19 collezioni del corpus (4.811 atti), non tutte le leggi
+  (`peso`). Copre le 19 collezioni del corpus (4.815 atti), non tutte le leggi
   ordinarie.
 
 ## Struttura
 
-- Clean: 10.076 righe, 7 colonne (`fonte_filename`, `fonte_collezione`,
+- Clean: 10.087 righe, 7 colonne (`fonte_filename`, `fonte_collezione`,
   `fonte_anno`, `fonte_tipo`, `articolo`, `contesto`, `peso`; partizione 2026).
-- Mart: `mart_citazioni_per_articolo` (108 righe).
+- Mart: `mart_citazioni_per_articolo` (108 righe), `mart_citazioni` (10.087
+  righe, lookup/dettaglio; la pagina Citazioni aggrega da qui).
 
 ## Grano e chiave
 
 - Clean: una riga per atto × articolo, chiave `[fonte_filename, articolo]`
   (0 duplicati, 0 null).
-- Mart: `mart_citazioni_per_articolo` chiave `[articolo]`.
+- Mart: `mart_citazioni_per_articolo` chiave `[articolo]`; `mart_citazioni`
+  stessa chiave `[fonte_filename, articolo]`.
 
 ## Qualità
 

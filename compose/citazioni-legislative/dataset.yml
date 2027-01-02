@@ -50,8 +50,11 @@ mart:
   tables:
     - name: "mart_citazioni_per_articolo"
       sql: "sql/mart/mart_citazioni_per_articolo.sql"
+    - name: "mart_citazioni"
+      sql: "sql/mart/mart_citazioni.sql"
   required_tables:
     - "mart_citazioni_per_articolo"
+    - "mart_citazioni"
   validate:
     table_rules:
       mart_citazioni_per_articolo:
@@ -59,6 +62,11 @@ mart:
         primary_key: [articolo]
         not_null: [articolo]
         min_rows: 50
+      mart_citazioni:
+        required_columns: [fonte_filename, fonte_collezione, fonte_anno, fonte_tipo, articolo, contesto, peso]
+        primary_key: [fonte_filename, articolo]
+        not_null: [fonte_filename, articolo, fonte_anno, peso]
+        min_rows: 5000
 
 validation:
   fail_on_error: true

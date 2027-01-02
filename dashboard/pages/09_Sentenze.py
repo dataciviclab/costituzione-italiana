@@ -3,7 +3,7 @@
 import altair as alt
 import streamlit as st
 from lab_connectors.formatters import fmt_num
-from sources import load_mart, query
+from sources import load_mart
 
 st.title("⚖️ Sentenze Complete")
 st.markdown(
@@ -13,32 +13,21 @@ st.markdown(
 
 # ── Carica mart pre-calcolati ───────────────────────────────────────
 try:
+    df_sintesi = load_mart("sentenze_complete", "mart_sentenze_complete_sintesi")
     df_rel = load_mart("sentenze_complete", "mart_relatore_esiti")
     df_art = load_mart("sentenze_complete", "mart_sentenze_per_articolo")
-    has_mart = True
 except Exception:
-    has_mart = False
-
-if not has_mart:
     st.warning("Mart non disponibili. Esegui `make run-sentenze-complete` per generarli.")
     st.stop()
 
 # ── KPI ─────────────────────────────────────────────────────────────
-df_kpi = query("""
-    SELECT
-        COUNT(*) AS n_righe,
-        COUNT(DISTINCT anno_pronuncia || '-' || numero_pronuncia) AS n_sentenze,
-        COUNT(DISTINCT relatore_pronuncia) AS n_relatori,
-        SUM(CASE WHEN esito = 'illegittimo' THEN 1 ELSE 0 END) AS n_illegittime
-    FROM sentenze_complete
-""")
-k = df_kpi.iloc[0]
+k = df_sintesi.iloc[0]
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("📋 Righe", fmt_num(int(k["n_righe"])))
 k2.metric("📄 Sentenze", fmt_num(int(k["n_sentenze"])))
 k3.metric("👤 Relatori", fmt_num(int(k["n_relatori"])))
-k4.metric("❌ Illegittime", fmt_num(int(k["n_illegittime"])))
+k4.metric("❌ Pronunce illegittime", fmt_num(int(k["n_sentenze_illegittime"])))
 
 st.markdown("---")
 
@@ -69,7 +58,7 @@ chart_rel = (
     )
     .properties(height=450)
 )
-st.altair_chart(chart_rel, width='stretch')
+st.altair_chart(chart_rel, width="stretch")
 
 st.markdown("---")
 
@@ -100,26 +89,19 @@ chart_art = (
     )
     .properties(height=450)
 )
-st.altair_chart(chart_art, width='stretch')
+st.altair_chart(chart_art, width="stretch")
 
 st.markdown("---")
 
 # ── Eletto_da dei relatori ──────────────────────────────────────────
 st.subheader("🗳️ Origine dei relatori più attivi")
 
-df_elett = query("""
-    SELECT
-        relatore_pronuncia,
-        relatore_eletto_da,
-        COUNT(*) AS n_pronunce,
-        SUM(CASE WHEN esito = 'illegittimo' THEN 1 ELSE 0 END) AS n_illegittime
-    FROM sentenze_complete
-    WHERE relatore_pronuncia != '' AND relatore_eletto_da IS NOT NULL
-    GROUP BY relatore_pronuncia, relatore_eletto_da
-    HAVING n_pronunce >= 10
-    ORDER BY n_pronunce DESC
-    LIMIT 20
-""")
+df_elett = df_rel[
+    df_rel["relatore_eletto_da"].notna()
+    & (df_rel["relatore_eletto_da"].astype(str).str.strip() != "")
+    & (df_rel["relatore_pronuncia"].astype(str).str.strip() != "")
+].copy()
+df_elett = df_elett.sort_values("n_pronunce", ascending=False).head(20)
 
 if not df_elett.empty:
     chart_elett = (
@@ -138,9 +120,11 @@ if not df_elett.empty:
         )
         .properties(height=450)
     )
-    st.altair_chart(chart_elett, width='stretch')
+    st.altair_chart(chart_elett, width="stretch")
 
 st.caption(
     "Fonte: dati.cortecostituzionale.it · CC BY-SA 3.0 · "
-    "Compose: pronunce × massime × giudici (sentenze_complete)"
+    "Compose: pronunce × massime × giudici (sentenze_complete). "
+    "KPI illegittime = pronunce distinte; il grafico relatori usa i relatori con "
+    "almeno 10 pronunce."
 )

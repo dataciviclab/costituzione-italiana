@@ -69,9 +69,12 @@ mart:
       sql: "sql/mart/mart_parametri_per_annuale.sql"
     - name: "mart_tipi_giudizio_per_annuale"
       sql: "sql/mart/mart_tipi_giudizio_per_annuale.sql"
+    - name: "mart_atti_promovimento"
+      sql: "sql/mart/mart_atti_promovimento.sql"
   required_tables:
     - "mart_parametri_per_annuale"
     - "mart_tipi_giudizio_per_annuale"
+    - "mart_atti_promovimento"
   validate:
     table_rules:
       mart_parametri_per_annuale:
@@ -84,6 +87,11 @@ mart:
         primary_key: [anno, tipo]
         not_null: [anno, tipo]
         min_rows: 3
+      mart_atti_promovimento:
+        required_columns: [tipo, anno, numero_atto, numero_parte, parametro_articolo, parametro_comma, norma_descrizione, norma_numero, norma_articolo, norme_str, n_norme]
+        primary_key: [tipo, anno, numero_atto, numero_parte, parametro_articolo, parametro_comma]
+        not_null: [tipo, anno, numero_atto, parametro_articolo]
+        min_rows: 500
 
 validation:
   fail_on_error: true

@@ -45,8 +45,10 @@ def test_sources_uses_public_lab_connectors_api() -> None:
                 if alias.name.startswith("_"):
                     private.append(f"{node.module}.{alias.name}")
     assert not private, f"API private lab-connectors in sources.py: {private}"
-    for needle in ("detect_local_root", "load_clean", "load_mart_table", "load_registry"):
+    for needle in ("detect_local_root", "load_mart_table", "load_registry"):
         assert needle in src, f"sources.py manca API pubblica: {needle}"
+    for forbidden in ("load_clean", "query_clean"):
+        assert forbidden not in src, f"sources.py non deve più usare clean: {forbidden}"
 
 
 def test_app_registers_all_pages() -> None:

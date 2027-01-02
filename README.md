@@ -2,7 +2,7 @@
 
 [![check](https://github.com/dataciviclab/costituzione-italiana/actions/workflows/check.yml/badge.svg)](https://github.com/dataciviclab/costituzione-italiana/actions/workflows/check.yml)
 
-**139 articoli, 22.428 pronunce, 46.665 massime, 16.174 citazioni.** La
+**139 articoli, 22.428 pronunce, 46.759 massime, 16.353 citazioni.** La
 Costituzione italiana e la giurisprudenza costituzionale in formato aperto e
 interrogabile.
 
@@ -25,11 +25,11 @@ come:
 | **Articoli** | Ogni articolo con heading, parte, titolo, sezione | 139 articoli + 18 disposizioni |
 | **Revisioni** | Leggi costituzionali (1947-2026) | 50 leggi |
 | **Pronunce** | Presidente, relatore, collegio, epigrafe, testo integrale | 22.428 pronunce (1956-2026) |
-| **Massime** | Esiti e parametri evocati, una riga per massima | 46.665 massime |
-| **Giudici** | Anagrafica (eletto_da, date, nota biografica) | 136 voci |
-| **Citazioni** | La Costituzione nelle collezioni di italia-corpus | 16.174 occorrenze |
-| **Atti pendenti** | Parametri evocati nei giudizi ancora pendenti | 993 parametri (2024-2026) |
-| **Sentenze Complete** | Compose: pronunce × massime × giudici | 46.718 righe |
+| **Massime** | Esiti e parametri evocati, una riga per massima | 46.759 massime |
+| **Giudici** | Anagrafica (eletto_da, date, nota biografica) | 137 voci |
+| **Citazioni** | La Costituzione nelle collezioni di italia-corpus | 16.353 occorrenze |
+| **Atti pendenti** | Parametri evocati nei giudizi ancora pendenti | 904 parametri (2024-2026) |
+| **Sentenze Complete** | Compose: pronunce × massime × giudici | 46.776 righe |
 | **Iter Costituzionale** | Compose: DDL Camera/Senato × revisioni | 2.737 proposte |
 
 ## Come accedere
@@ -102,11 +102,11 @@ per i consumer: [docs/dati.md](docs/dati.md).
   pendenti (2024-2026), non la serie storica degli atti di promovimento.
 - **Revisioni**: la fonte è la collezione "Leggi costituzionali"; include 3
   leggi pre-costituzionali del 1947, non solo revisioni del testo vigente.
-- **Citazioni**: coperte le 19 collezioni di italia-corpus (4.771 atti), non
+- **Citazioni**: coperte le 19 collezioni di italia-corpus (4.815 atti), non
   tutte le leggi ordinarie.
 - **Esito**: è derivato dal testo della massima, non un campo della fonte;
-  circa un terzo delle massime resta `altro` (non classificato).
-- **Giudici**: 136 voci come nell'anagrafica ufficiale, incluse 11 voci
+  circa un quarto delle massime resta `altro` (non classificato).
+- **Giudici**: 137 voci come nell'anagrafica ufficiale, incluse 11 voci
   collettive presenti a monte.
 - **Pronunce**: testo integrale disponibile per 12.196 pronunce (54,4%);
   `collegio` ed `epigrafe` per tutte.
