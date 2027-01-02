@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "costituzione-italiana",
   "source_repo": "dataciviclab/costituzione-italiana",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "gcs": {
     "clean": "year",
     "prefix": "costituzione-italiana/"
@@ -70,10 +70,11 @@
         }
       ],
       "mart_refs": [
-        "articoli_costituzione__mart_riepilogo_per_parte"
+        "articoli_costituzione__mart_riepilogo_per_parte",
+        "articoli_costituzione__mart_articoli"
       ],
       "last_run": {
-        "at": "2027-01-01T14:46:49.189174+00:00",
+        "at": "2027-01-02T11:40:55.727779+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -158,10 +159,11 @@
       ],
       "mart_refs": [
         "atti_promovimento_corte_costituzionale__mart_parametri_per_annuale",
-        "atti_promovimento_corte_costituzionale__mart_tipi_giudizio_per_annuale"
+        "atti_promovimento_corte_costituzionale__mart_tipi_giudizio_per_annuale",
+        "atti_promovimento_corte_costituzionale__mart_atti_promovimento"
       ],
       "last_run": {
-        "at": "2027-01-01T14:46:50.026149+00:00",
+        "at": "2027-01-02T11:40:57.004305+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -223,10 +225,11 @@
         }
       ],
       "mart_refs": [
-        "citazioni_costituzionali__mart_citazioni_per_articolo"
+        "citazioni_costituzionali__mart_citazioni_per_articolo",
+        "citazioni_costituzionali__mart_citazioni"
       ],
       "last_run": {
-        "at": "2027-01-01T14:47:45.829532+00:00",
+        "at": "2027-01-02T11:42:10.099849+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -299,10 +302,11 @@
         }
       ],
       "mart_refs": [
-        "giudici_corte_costituzionale__mart_giudici_per_origine"
+        "giudici_corte_costituzionale__mart_giudici_per_origine",
+        "giudici_corte_costituzionale__mart_giudici"
       ],
       "last_run": {
-        "at": "2027-01-01T14:46:53.499224+00:00",
+        "at": "2027-01-02T11:41:00.463521+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -474,7 +478,7 @@
         "iter_costituzionale__mart_iter_ddl"
       ],
       "last_run": {
-        "at": "2027-01-01T14:47:48.999124+00:00",
+        "at": "2027-01-02T11:42:12.140930+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -577,10 +581,12 @@
         "massime_corte_costituzionale__mart_esiti_per_giudizio",
         "massime_corte_costituzionale__mart_massime_parametri",
         "massime_corte_costituzionale__mart_massime_norme",
-        "massime_corte_costituzionale__mart_massime_preview"
+        "massime_corte_costituzionale__mart_massime_preview",
+        "massime_corte_costituzionale__mart_esiti",
+        "massime_corte_costituzionale__mart_massime_esiti_per_articolo"
       ],
       "last_run": {
-        "at": "2027-01-01T14:46:54.778180+00:00",
+        "at": "2027-01-02T11:41:02.032971+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -679,7 +685,7 @@
         "pronunce_corte_costituzionale__mart_pronunce_testi"
       ],
       "last_run": {
-        "at": "2027-01-01T14:47:08.468129+00:00",
+        "at": "2027-01-02T11:41:22.490720+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -741,10 +747,11 @@
         }
       ],
       "mart_refs": [
-        "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo"
+        "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo",
+        "revisioni_costituzionali_per_articolo__mart_revisioni_elenco"
       ],
       "last_run": {
-        "at": "2027-01-01T14:47:43.810979+00:00",
+        "at": "2027-01-02T11:42:08.465144+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -884,16 +891,29 @@
       ],
       "mart_refs": [
         "sentenze_complete__mart_relatore_esiti",
-        "sentenze_complete__mart_sentenze_per_articolo"
+        "sentenze_complete__mart_sentenze_per_articolo",
+        "sentenze_complete__mart_sentenze_complete_sintesi"
       ],
       "last_run": {
-        "at": "2027-01-01T14:48:01.000937+00:00",
+        "at": "2027-01-02T11:42:26.146224+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
     }
   ],
   "marts": [
+    {
+      "slug": "articoli_costituzione__mart_articoli",
+      "dataset": "articoli_costituzione",
+      "table": "mart_articoli",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "parte",
+        "disposizione",
+        "articolo"
+      ]
+    },
     {
       "slug": "articoli_costituzione__mart_riepilogo_per_parte",
       "dataset": "articoli_costituzione",
@@ -902,6 +922,21 @@
       "year": 2026,
       "primary_key": [
         "parte"
+      ]
+    },
+    {
+      "slug": "atti_promovimento_corte_costituzionale__mart_atti_promovimento",
+      "dataset": "atti_promovimento_corte_costituzionale",
+      "table": "mart_atti_promovimento",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "tipo",
+        "anno",
+        "numero_atto",
+        "numero_parte",
+        "parametro_articolo",
+        "parametro_comma"
       ]
     },
     {
@@ -927,6 +962,17 @@
       ]
     },
     {
+      "slug": "citazioni_costituzionali__mart_citazioni",
+      "dataset": "citazioni_costituzionali",
+      "table": "mart_citazioni",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "fonte_filename",
+        "articolo"
+      ]
+    },
+    {
       "slug": "citazioni_costituzionali__mart_citazioni_per_articolo",
       "dataset": "citazioni_costituzionali",
       "table": "mart_citazioni_per_articolo",
@@ -934,6 +980,16 @@
       "year": 2026,
       "primary_key": [
         "articolo"
+      ]
+    },
+    {
+      "slug": "giudici_corte_costituzionale__mart_giudici",
+      "dataset": "giudici_corte_costituzionale",
+      "table": "mart_giudici",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "nome_cognome"
       ]
     },
     {
@@ -992,6 +1048,16 @@
       ]
     },
     {
+      "slug": "massime_corte_costituzionale__mart_esiti",
+      "dataset": "massime_corte_costituzionale",
+      "table": "mart_esiti",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "esito"
+      ]
+    },
+    {
       "slug": "massime_corte_costituzionale__mart_esiti_per_giudizio",
       "dataset": "massime_corte_costituzionale",
       "table": "mart_esiti_per_giudizio",
@@ -999,6 +1065,17 @@
       "year": 2026,
       "primary_key": [
         "tipologia_giudizio"
+      ]
+    },
+    {
+      "slug": "massime_corte_costituzionale__mart_massime_esiti_per_articolo",
+      "dataset": "massime_corte_costituzionale",
+      "table": "mart_massime_esiti_per_articolo",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "parametro_articolo",
+        "esito"
       ]
     },
     {
@@ -1112,6 +1189,16 @@
       ]
     },
     {
+      "slug": "revisioni_costituzionali_per_articolo__mart_revisioni_elenco",
+      "dataset": "revisioni_costituzionali_per_articolo",
+      "table": "mart_revisioni_elenco",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "urn"
+      ]
+    },
+    {
       "slug": "revisioni_costituzionali_per_articolo__mart_revisioni_per_articolo",
       "dataset": "revisioni_costituzionali_per_articolo",
       "table": "mart_revisioni_per_articolo",
@@ -1132,6 +1219,13 @@
       ]
     },
     {
+      "slug": "sentenze_complete__mart_sentenze_complete_sintesi",
+      "dataset": "sentenze_complete",
+      "table": "mart_sentenze_complete_sintesi",
+      "layout": "year",
+      "year": 2026
+    },
+    {
       "slug": "sentenze_complete__mart_sentenze_per_articolo",
       "dataset": "sentenze_complete",
       "table": "mart_sentenze_per_articolo",
@@ -1142,6 +1236,14 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "id": "sentenze_complete",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sentenze_complete_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    }
+  ],
   "codelists": []
 }
